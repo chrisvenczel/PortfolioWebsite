@@ -10,7 +10,7 @@
     "scripts": {
         "start": "php -S localhost:8000 -t src",
         "dev": "browser-sync start --proxy localhost:8000 --files 'src/**/*' --no-notify",
-        "build": "php -S localhost:8000 -t src & sleep 1 && rm -rf dist && mkdir -p dist && wget --mirror --no-host-directories --directory-prefix=dist http://localhost:8000; kill %1 2>/dev/null; find dist -name '*.php' -exec bash -c 'mv \"$0\" \"${0%.php}.html\"' {} \\; && find dist -name '*.html' -exec sed -i 's/\\.php\"/\\.html\"/g; s/\\.php#/\\.html#/g' {} \\; && rsync -a --exclude='*.php' --exclude='*.psd' --exclude='Includes/' --exclude='Photoshop Files/' src/ dist/",
+        "build": "php -S localhost:8000 -t src & sleep 1 && rm -rf dist && mkdir -p dist && wget --mirror --no-host-directories --directory-prefix=dist http://localhost:8000; kill %1 2>/dev/null; find dist -name '*.php' -exec bash -c 'mv \"$0\" \"${0%.php}.html\"' {} \\; && find dist -name '*.html' -exec sed -i -e 's/\\.php\"/\\.html\"/g' -e 's/\\.php#/\\.html#/g' -e 's/= \\"mobileProjects\\.php\\"/= \\"mobileProjects.html\\"/g' {} \\; && rsync -a --exclude='*.php' --exclude='*.psd' --exclude='Includes/' --exclude='Photoshop Files/' src/ dist/",
         "format": "prettier --write \"src/**/*.{php,js,css}\"",
         "format:check": "prettier --check \"src/**/*.{php,js,css}\""
     },

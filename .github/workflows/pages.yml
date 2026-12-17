@@ -68,8 +68,15 @@ jobs:
         run: |
           # Rename every .php file to .html
           find dist -name '*.php' -exec bash -c 'mv "$0" "${0%.php}.html"' {} \;
-          # Rewrite .php" and .php# references in HTML files to .html
-          find dist -name '*.html' -exec sed -i 's/\.php"/\.html"/g; s/\.php#/\.html#/g' {} \;
+          # Rewrite all .php references to .html in HTML files:
+          #   href="x.php"  -> href="x.html"
+          #   href="x.php#" -> href="x.html#"
+          #   = "x.php"     -> = "x.html"   (JS assignments like buttons[0].href = "x.php")
+          find dist -name '*.html' -exec sed -i \
+            -e 's/\.php"/\.html"/g' \
+            -e 's/\.php#/\.html#/g' \
+            -e "s/= \"mobileProjects\.php\"/= \"mobileProjects.html\"/g" \
+            {} \;
 
       # wget only follows links in HTML/CSS; copy all static assets (fonts,
       # sounds, JS-loaded images) straight from source, restoring any files
