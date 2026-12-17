@@ -1,6 +1,8 @@
 {
-  "plugins": ["@prettier/plugin-php"],
-  "printWidth": 100,
+  "plugins": [
+    "@prettier/plugin-php"
+  ],
+  "printWidth": 50,
   "tabWidth": 4,
   "useTabs": false,
   "semi": true,
@@ -8,7 +10,10 @@
   "trailingComma": "es5",
   "overrides": [
     {
-      "files": ["*.php", "*.html"],
+      "files": [
+        "*.php",
+        "*.html"
+      ],
       "options": {
         "parser": "php",
         "phpVersion": "8.0",

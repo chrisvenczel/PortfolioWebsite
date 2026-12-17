@@ -27,8 +27,8 @@
                 center.style.width = "350px";
             } else {
                 links[0].innerText = "christopher.venczel@outlook.com";
-                links[1].innerText = "www.linkedin.com/in/christopher-venczel";
-                links[2].innerText = "www.github.com/chrisvenczel";
+                links[1].innerText = "linkedin.com/in/christopher-venczel";
+                links[2].innerText = "github.com/chrisvenczel";
                 center.style.width = "600px";
             }
         }

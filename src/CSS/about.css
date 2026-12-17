@@ -16,6 +16,10 @@
     line-height: 4.5vh;
 }
 
+.intro-paragraph {
+    text-indent: 2em;
+}
+
 #mePic {
     border-radius: 1%;
     border: 2px solid black;
@@ -31,26 +35,7 @@
     background-position: center;
     background-position: center;
     background-repeat: no-repeat;
-    filter: drop-shadow(-10px 10px 0px var(--lightAccent));
-}
-
-#p1 {
-      -webkit-touch-callout: text; /* iOS Safari */
-    -webkit-user-select: text; /* Safari */
-     -khtml-user-select: text; /* Konqueror HTML */
-       -moz-user-select: text; /* Old versions of Firefox */
-        -ms-user-select: text; /* Internet Explorer/Edge */
-            user-select: text; /* Non-prefixed version, currently
-                                  supported by Chrome, Edge, Opera and Firefox */
-}
-
-#p2 {
-    display: block;
-    float: left;
-    -webkit-touch-callout: text; /* iOS Safari */
-    -webkit-user-select: text; /* Safari */
-     -khtml-user-select: text; /* Konqueror HTML */
-       -moz-user-select: text; /* Old versions of Firefox */
-        -ms-user-select: text; /* Internet Explorer/Edge */
-            user-select: text; /* Non-prefixed version, currently
+    filter: drop-shadow(
+        -10px 10px 0px var(--lightAccent)
+    );
 }

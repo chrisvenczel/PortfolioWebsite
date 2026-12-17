@@ -16,17 +16,41 @@
     <?php include 'Includes/footer.php'; ?>
 
     <div id="centerDiv">
-        <div id="mePic"></div>
-        <p id="p1">
-        &emsp;Hello, and welcome to my portfolio site! I'm Christopher Venczel, a software developer interested in data visualization and analysis. This website is a portfolio of some of the interactive Javascript projects I have created using the <a class="basicLink" target="_blank" href="https://p5js.org/">P5JS</a> library.
-        </p>
-        
-        <p id="p2">
-        &emsp;The projects feature a variety of different things that interest me including Music 🎵, Design 🎨, 
-        Math 📈, Physics 🚀, and AI 🧠.
-The code for the projects as well as for the website is open-source under the <a href="https://opensource.org/license/mit" class="basicLink" target="_blank">MIT Licence</a> and can be found on my GitHub 
-        <a target="_blank" class="basicLink" href="https://github.com/chrisvenczel/PortfolioWebsite">here</a>.
-        </p>
+
+    <div id="mePic"></div>
+
+    <p class="intro-paragraph">
+    Hello, and welcome to my portfolio site! I'm Christopher Venczel, a software developer
+    interested in data visualization and analysis. This website is a portfolio of some of the
+    interactive JavaScript projects I have created using the
+    <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://p5js.org/">p5.js</a>
+    library.
+    </p>
+
+    <p class="intro-paragraph">
+    The projects feature a variety of topics that interest me, including
+    <span aria-hidden="true">🎨</span> Design,
+    <span aria-hidden="true">🧮</span> Math, and
+    <span aria-hidden="true">🚀</span> Physics. The code for both the projects and the website is
+    open-source under the
+    <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://opensource.org/license/mit">MIT Licence</a>
+    and is available in the
+    <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://github.com/chrisvenczel/PortfolioWebsite">portfolio site repository on GitHub</a>.
+    </p>
+
+    <p id="p3" class="intro-paragraph">
+    Since 2023, I have been working on the
+    <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://www.projectbiglife.ca/">Project Big Life</a>
+    website for the
+    <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://www.ohri.ca/">Ottawa Hospital Research Institute</a>.
+    It features interactive calculators that help people make clinical predictions, such as predictiing 
+    life expectancy or risk of disease. These calculators are powered by machine learning algorithms that 
+    are built on Canadian medical research.
+    </p>
+
+    </br>
+    </br>
+
     </div>
 </body>
 
