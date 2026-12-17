@@ -1,0 +1,59 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install PHP and HTTrack
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y php-cli httrack
+
+      - name: Start PHP server
+        run: |
+          php -S localhost:8000 -t src > php-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:8000/ > /dev/null && exit 0
+            sleep 1
+          done
+          echo "PHP server failed to start"
+          cat php-server.log
+          exit 1
+
+      - name: Generate static site
+        run: |
+          httrack http://localhost:8000 -O dist -s0 -q
+          test -f dist/localhost_8000/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/localhost_8000
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
