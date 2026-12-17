@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <?php include 'Includes/headInfo.php';?>
+    <?php include 'Includes/headInfo.php'; ?>
     <div id="p5_loading" class="loadingclass"></div>
     <link rel="stylesheet" href="CSS/brownianTree.css">
     <script src="Sketches/BrownianTree/BrownianTreeLines.js"></script>
@@ -19,8 +19,8 @@
 </head>
 
 <body>
-    <?php include 'Includes/header.php';?>
-    <?php include 'Includes/footer.php';?>
+    <?php include 'Includes/header.php'; ?>
+    <?php include 'Includes/footer.php'; ?>
 
     <span id="generationLabel" class="lbl">Generating: 100%</span>
     <div id="outerControlBox">

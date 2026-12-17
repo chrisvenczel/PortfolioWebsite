@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <?php include 'Includes/headInfo.php';?>
+    <?php include 'Includes/headInfo.php'; ?>
     <div id="p5_loading" class="loadingclass"></div>
     <link rel="stylesheet" href="CSS/chaosGame.css">
     <script src="Sketches/ChaosGame/chaosGame.js"></script>
@@ -12,7 +12,7 @@
 </head>
 
 <body>
-    <?php include 'Includes/header.php';?>
+    <?php include 'Includes/header.php'; ?>
     <button id="optionsBtn" onclick="toggleOptions()">&#9776; Collapse Options</button>
     <div id="controlPanel">
     <div id="innerPanel">
@@ -51,7 +51,7 @@
         </table>
     </div>
     </div>
-    <?php include 'Includes/footer.php';?>
+    <?php include 'Includes/footer.php'; ?>
 </body>
 
 <script>

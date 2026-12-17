@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <?php include 'Includes/headInfo.php';?>
+    <?php include 'Includes/headInfo.php'; ?>
 
     <!--<link rel="stylesheet" href="CSS/test.css">-->
     <title>Christopher Venczel | Test Page</title>
@@ -11,8 +11,8 @@
 </head>
 
 <body>
-    <?php include 'Includes/header.php';?>
-    <?php include 'Includes/footer.php';?>
+    <?php include 'Includes/header.php'; ?>
+    <?php include 'Includes/footer.php'; ?>
 </body>
 
 </html> 

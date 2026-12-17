@@ -10,9 +10,13 @@
     "scripts": {
         "start": "php -S localhost:8000 -t src",
         "dev": "browser-sync start --proxy localhost:8000 --files 'src/**/*' --no-notify",
-        "build": "httrack http://localhost:8000 -O dist -%v -s0"
+        "build": "httrack http://localhost:8000 -O dist -%v -s0",
+        "format": "prettier --write \"src/**/*.{php,js,css}\"",
+        "format:check": "prettier --check \"src/**/*.{php,js,css}\""
     },
     "devDependencies": {
-        "browser-sync": "^3.0.3"
+        "@prettier/plugin-php": "^0.26.0",
+        "browser-sync": "^3.0.3",
+        "prettier": "^3.10.3"
     }
 }

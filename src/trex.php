@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <?php include 'Includes/headInfo.php';?>
+    <?php include 'Includes/headInfo.php'; ?>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no">
     <title>Christopher Venczel | Camera Controlled TRex Game</title>
@@ -16,8 +16,8 @@
 </head>
 
 <body class="offline">
-    <?php include 'Includes/header.php';?>
-    <?php include 'Includes/footer.php';?>
+    <?php include 'Includes/header.php'; ?>
+    <?php include 'Includes/footer.php'; ?>
 
     <!-- The sound and images -->
     <div id="offline-resources">

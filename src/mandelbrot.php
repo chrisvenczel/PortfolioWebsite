@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <?php include 'Includes/headInfo.php';?>
+    <?php include 'Includes/headInfo.php'; ?>
     <div id="p5_loading" class="loadingclass"></div>
     <link rel="stylesheet" href="CSS/mandelbrot.css">
     <script src="Sketches/Mandelbrot/mandelbrot.js"></script>
@@ -13,8 +13,8 @@
 </head>
 
 <body>
-    <?php include 'Includes/header.php';?>
-    <?php include 'Includes/footer.php';?>
+    <?php include 'Includes/header.php'; ?>
+    <?php include 'Includes/footer.php'; ?>
 
     <div id="topControlsBar">
         <table id="controlTable">

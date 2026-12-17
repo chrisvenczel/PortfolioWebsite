@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <?php include 'Includes/headInfo.php';?>
+    <?php include 'Includes/headInfo.php'; ?>
     <div id="p5_loading" class="loadingclass"></div>
     <script src="Sketches/ML/trexGame.js"></script>
     <script src="https://unpkg.com/ml5@0.4.3/dist/ml5.min.js"></script>
@@ -11,8 +11,8 @@
 </head>
 
 <body>
-    <?php include 'Includes/header.php';?>
-    <?php include 'Includes/footer.php';?>
+    <?php include 'Includes/header.php'; ?>
+    <?php include 'Includes/footer.php'; ?>
 </body>
 
 </html> 

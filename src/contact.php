@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <?php include 'Includes/headInfo.php';?>
+    <?php include 'Includes/headInfo.php'; ?>
     <div id="p5_loading" class="loadingclass"></div>
     <link rel="stylesheet" href="CSS/contact.css">
     <title>Christopher Venczel | Contact Me</title>
@@ -36,8 +36,8 @@
 </head>
 
 <body>
-    <?php include 'Includes/header.php';?>
-    <?php include 'Includes/footer.php';?>
+    <?php include 'Includes/header.php'; ?>
+    <?php include 'Includes/footer.php'; ?>
 
     <table id="centerDiv">
         <tr>

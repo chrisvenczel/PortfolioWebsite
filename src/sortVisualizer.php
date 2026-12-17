@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <?php include 'Includes/headInfo.php';?>
+    <?php include 'Includes/headInfo.php'; ?>
 
     <link rel="stylesheet" href="CSS/sortVisualizer.css">
     <script id="MathJax-script" async src="Sketches/SortVisualizer/mathjax.js"></script>
@@ -14,8 +14,8 @@
 </head>
 
 <body>
-    <?php include 'Includes/header.php';?>
-    <?php include 'Includes/footer.php';?>
+    <?php include 'Includes/header.php'; ?>
+    <?php include 'Includes/footer.php'; ?>
 
     <div id="topControlsBar">
         <table id="controlTable">

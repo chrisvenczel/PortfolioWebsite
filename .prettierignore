@@ -1,0 +1,4 @@
+dist/
+node_modules/
+src/P5JS_libraries/
+pnpm-lock.yaml
