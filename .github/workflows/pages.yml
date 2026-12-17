@@ -38,58 +38,7 @@ jobs:
           sudo apt-get install -y php-cli
 
       - name: Build static site
-        run: |
-          # Start PHP server with absolute path and wait until ready
-          php -S localhost:8000 -t "$GITHUB_WORKSPACE/src" > php-server.log 2>&1 &
-          PHP_PID=$!
-          for i in $(seq 1 30); do
-            curl -sf http://localhost:8000/ > /dev/null && break
-            sleep 1
-            if [ $i -eq 30 ]; then
-              echo "PHP server failed to start"
-              cat php-server.log
-              exit 1
-            fi
-          done
-
-          # Crawl and generate static output
-          rm -rf dist && mkdir dist
-          wget \
-            --mirror \
-            --no-host-directories \
-            --directory-prefix=dist \
-            --quiet \
-            http://localhost:8000 || true
-
-          kill $PHP_PID 2>/dev/null || true
-          test -f dist/index.html
-
-      - name: Rename .php files to .html and rewrite internal links
-        run: |
-          # Rename every .php file to .html
-          find dist -name '*.php' -exec bash -c 'mv "$0" "${0%.php}.html"' {} \;
-          # Rewrite all .php references to .html in HTML files:
-          #   href="x.php"  -> href="x.html"
-          #   href="x.php#" -> href="x.html#"
-          #   = "x.php"     -> = "x.html"   (JS assignments like buttons[0].href = "x.php")
-          find dist -name '*.html' -exec sed -i \
-            -e 's/\.php"/\.html"/g' \
-            -e 's/\.php#/\.html#/g' \
-            -e "s/= \"mobileProjects\.php\"/= \"mobileProjects.html\"/g" \
-            {} \;
-
-      # wget only follows links in HTML/CSS; copy all static assets (fonts,
-      # sounds, JS-loaded images) straight from source, restoring any files
-      # wget couldn't discover.
-      - name: Copy static assets from source
-        run: |
-          rsync -a \
-            --exclude='*.php' \
-            --exclude='*.psd' \
-            --exclude='Includes/' \
-            --exclude='Photoshop Files/' \
-            src/ dist/
-          test -f dist/Sketches/WelcomeScreen/BERNHC.TTF
+        run: pnpm build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
