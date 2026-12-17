@@ -32,10 +32,10 @@ jobs:
       - name: Check formatting
         run: pnpm format:check
 
-      - name: Install PHP and HTTrack
+      - name: Install PHP
         run: |
           sudo apt-get update
-          sudo apt-get install -y php-cli httrack
+          sudo apt-get install -y php-cli
 
       - name: Start PHP server
         run: |
@@ -48,28 +48,40 @@ jobs:
           cat php-server.log
           exit 1
 
-      - name: Generate static site
+      - name: Generate static site with wget
         run: |
-          httrack http://localhost:8000 -O dist -s0 -q
-          test -f dist/localhost_8000/index.html
+          rm -rf dist && mkdir dist
+          wget \
+            --mirror \
+            --convert-links \
+            --adjust-extension \
+            --no-host-directories \
+            --directory-prefix=dist \
+            --quiet \
+            http://localhost:8000
+          test -f dist/index.html
 
-      # HTTrack only follows links found in HTML/CSS, so assets loaded from
-      # JavaScript (fonts, sounds, images, data files) are missed. Copy all
-      # static assets straight from the source tree.
-      - name: Copy static assets
+      - name: Rename .php.html files to .html
+        run: |
+          find dist -name '*.php.html' -exec bash -c 'mv "$0" "${0%.php.html}.html"' {} \;
+
+      # wget only follows links in HTML/CSS; copy all static assets (fonts,
+      # sounds, JS-loaded images) straight from source, restoring any files
+      # wget couldn't discover.
+      - name: Copy static assets from source
         run: |
           rsync -a \
             --exclude='*.php' \
             --exclude='*.psd' \
             --exclude='Includes/' \
             --exclude='Photoshop Files/' \
-            src/ dist/localhost_8000/
-          test -f dist/localhost_8000/Sketches/WelcomeScreen/BERNHC.TTF
+            src/ dist/
+          test -f dist/Sketches/WelcomeScreen/BERNHC.TTF
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/localhost_8000
+          path: dist
 
   deploy:
     needs: build
