@@ -2,7 +2,7 @@
 
 This is the code for my personal portfolio website. It is built using static HTML files generated from a dynamic PHP-based site.
 
-It is deployed for free using [Netlify](https://www.netlify.com/), which serves the static files.
+It is hosted for free on [GitHub Pages](https://pages.github.com/) and deployed via CI. On every push to `master`, a [GitHub Actions workflow](.github/workflows/pages.yml) serves the PHP site, generates the static HTML with HTTrack, and publishes the result to GitHub Pages.
 
 ## Licence
 

@@ -42,6 +42,19 @@ jobs:
           httrack http://localhost:8000 -O dist -s0 -q
           test -f dist/localhost_8000/index.html
 
+      # HTTrack only follows links found in HTML/CSS, so assets loaded from
+      # JavaScript (fonts, sounds, images, data files) are missed. Copy all
+      # static assets straight from the source tree.
+      - name: Copy static assets
+        run: |
+          rsync -a \
+            --exclude='*.php' \
+            --exclude='*.psd' \
+            --exclude='Includes/' \
+            --exclude='Photoshop Files/' \
+            src/ dist/localhost_8000/
+          test -f dist/localhost_8000/Sketches/WelcomeScreen/BERNHC.TTF
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

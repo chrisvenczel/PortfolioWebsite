@@ -1,5 +1,7 @@
 var header;
 var footer;
+var headerH;
+var footerH;
 var cnv;
 var tooSmall;
 var aspectRatioTop;
@@ -39,6 +41,9 @@ function defaultSetup() {
 }
 
 function windowResized(){
+  // p5 can fire this before setup() has run (e.g. while preload is pending)
+  if (!cnv) return;
+
   var canvH = windowHeight - headerH - footerH - 30;
   var canvW = windowWidth-10;
 
