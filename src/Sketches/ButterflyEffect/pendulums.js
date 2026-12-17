@@ -39,17 +39,24 @@ function defaultSetup() {
 }
 
 function windowResized() {
-    var canvH = windowHeight - headerH - footerH - 30;
+    var canvH =
+        windowHeight - headerH - footerH - 30;
     var canvW = windowWidth;
-    var calcW = canvH * (aspectRatioTop / aspectRatioBottom);
+    var calcW =
+        canvH *
+        (aspectRatioTop / aspectRatioBottom);
 
     // Maintain 16:9 ratio based off height
     if (calcW > canvW) {
         // Width is limiting factor
-        canvH = canvW / (aspectRatioTop / aspectRatioBottom);
+        canvH =
+            canvW /
+            (aspectRatioTop / aspectRatioBottom);
     } else {
         // Height is limiting factor
-        canvW = canvH * (aspectRatioTop / aspectRatioBottom);
+        canvW =
+            canvH *
+            (aspectRatioTop / aspectRatioBottom);
     }
 
     // Set the "too small" flag
@@ -151,26 +158,42 @@ class Ball {
     }
 
     getXY() {
-        this.x = this.px + this.L * sin(this.angle);
-        this.y = this.py - this.L * cos(this.angle);
+        this.x =
+            this.px + this.L * sin(this.angle);
+        this.y =
+            this.py - this.L * cos(this.angle);
     }
 
     show() {
         if (!this.first) {
             // Calculate new px, py based on previous link position
-            this.px = pendulums[this.id].getB1().getX();
-            this.py = pendulums[this.id].getB1().getY();
+            this.px = pendulums[this.id]
+                .getB1()
+                .getX();
+            this.py = pendulums[this.id]
+                .getB1()
+                .getY();
         }
         this.getXY();
 
         if (showPendulum) {
             stroke(255);
             strokeWeight(width / 225);
-            line(this.px, this.py, this.x, this.y);
+            line(
+                this.px,
+                this.py,
+                this.x,
+                this.y
+            );
 
             fill(0, 100, 100);
             strokeWeight(width / 200);
-            ellipse(this.x, this.y, this.r, this.r);
+            ellipse(
+                this.x,
+                this.y,
+                this.r,
+                this.r
+            );
         }
 
         if (!this.first) {
@@ -179,7 +202,12 @@ class Ball {
             path.colorMode(HSL, 100);
             path.stroke(this.hue % 100, 100, 60);
             if (this.prevX != null) {
-                path.line(this.prevX, this.prevY, this.x, this.y);
+                path.line(
+                    this.prevX,
+                    this.prevY,
+                    this.x,
+                    this.y
+                );
             }
         }
 
@@ -246,7 +274,10 @@ function setup() {
     m1Txt = document.getElementById("m1Txt");
     m2Txt = document.getElementById("m2Txt");
     gTxt = document.getElementById("gTxt");
-    showPBtn = createCheckbox("Show Pendulums", false);
+    showPBtn = createCheckbox(
+        "Show Pendulums",
+        false
+    );
     runBtn = createButton("Run!");
     penNumCtrl = createSlider(1, 100, 10);
     drawUI();
@@ -256,11 +287,17 @@ function setup() {
 
 function drawUI() {
     showPBtn.changed(togglePendulum);
-    showPBtn.position(cnv.position().x, cnv.position().y);
+    showPBtn.position(
+        cnv.position().x,
+        cnv.position().y
+    );
     showPBtn.class("checkbox");
 
     runBtn.mousePressed(remakePendulums);
-    runBtn.position(cnv.position().x, cnv.position().y + 40);
+    runBtn.position(
+        cnv.position().x,
+        cnv.position().y + 40
+    );
     runBtn.class("button");
 
     if (needsToRun) {
@@ -269,20 +306,32 @@ function drawUI() {
         text("⬅️ Run to see changes", 70, 65);
     }
 
-    penNumCtrl.position(cnv.position().x + width - 200, cnv.position().y + 40);
+    penNumCtrl.position(
+        cnv.position().x + width - 200,
+        cnv.position().y + 40
+    );
     penNumCtrl.style("width", "200px");
     penNumCtrl.class("slider");
     penNumCtrl.input(setRunLabel);
 
     textSize(19);
     fill(210);
-    text("# of Pendulums: " + penNumCtrl.value(), width - 200, 30);
+    text(
+        "# of Pendulums: " + penNumCtrl.value(),
+        width - 200,
+        30
+    );
 
     ctrlBox.style.width = width + "px";
 
-    m1Txt.innerHTML = "Mass 1:&ensp;" + m1Ctrl.value + "kg";
-    m2Txt.innerHTML = "Mass 2:&ensp;" + m2Ctrl.value + "kg";
-    gTxt.innerHTML = "Strength of Gravity: " + gCtrl.value + "%";
+    m1Txt.innerHTML =
+        "Mass 1:&ensp;" + m1Ctrl.value + "kg";
+    m2Txt.innerHTML =
+        "Mass 2:&ensp;" + m2Ctrl.value + "kg";
+    gTxt.innerHTML =
+        "Strength of Gravity: " +
+        gCtrl.value +
+        "%";
 }
 
 function setRunLabel() {
@@ -303,7 +352,16 @@ function remakePendulums() {
         seedPnt = random(0, PI / 2);
     }
     for (let i = 0; i < penNumCtrl.value(); i++) {
-        let b1 = new Ball(0, 0, 20, seedPnt, ballR, (height / 1000) * (m1 / 6), true, i);
+        let b1 = new Ball(
+            0,
+            0,
+            20,
+            seedPnt,
+            ballR,
+            (height / 1000) * (m1 / 6),
+            true,
+            i
+        );
         let b2 = new Ball(
             b1.getX(),
             b1.getY(),
@@ -333,7 +391,10 @@ function draw() {
     } else {
         push();
         background(0);
-        centerPnt = createVector(width / 2, height / 2.2);
+        centerPnt = createVector(
+            width / 2,
+            height / 2.2
+        );
 
         g = -gCtrl.value / 100;
 
@@ -348,70 +409,161 @@ function draw() {
         path.blendMode(BLEND);
 
         let friction = 0.9;
-        for (let i = 0; i < pendulums.length; i++) {
+        for (
+            let i = 0;
+            i < pendulums.length;
+            i++
+        ) {
             let num1 =
                 -g *
-                (2 * pendulums[i].getB1().getM() + pendulums[i].getB2().getM()) *
+                (2 * pendulums[i].getB1().getM() +
+                    pendulums[i].getB2().getM()) *
                 sin(pendulums[i].getB1().getA());
             let num2 =
                 -pendulums[i].getB2().getM() *
                 g *
-                sin(pendulums[i].getB1().getA() - 2 * pendulums[i].getB2().getA());
+                sin(
+                    pendulums[i].getB1().getA() -
+                        2 *
+                            pendulums[i]
+                                .getB2()
+                                .getA()
+                );
             let num3 =
                 2 *
-                sin(pendulums[i].getB1().getA() - pendulums[i].getB2().getA()) *
+                sin(
+                    pendulums[i].getB1().getA() -
+                        pendulums[i]
+                            .getB2()
+                            .getA()
+                ) *
                 pendulums[i].getB2().getM();
             let num4 =
                 pendulums[i].getB2().getA_V() *
-                    pendulums[i].getB2().getA_V() *
+                    pendulums[i]
+                        .getB2()
+                        .getA_V() *
                     pendulums[i].getB2().getL() +
                 pendulums[i].getB1().getA_V() *
-                    pendulums[i].getB1().getA_V() *
+                    pendulums[i]
+                        .getB1()
+                        .getA_V() *
                     pendulums[i].getB1().getL() *
-                    cos(pendulums[i].getB1().getA() - pendulums[i].getB2().getA());
+                    cos(
+                        pendulums[i]
+                            .getB1()
+                            .getA() -
+                            pendulums[i]
+                                .getB2()
+                                .getA()
+                    );
             let num = num1 + num2 - num3 * num4;
             let den =
                 pendulums[i].getB1().getL() *
                 (2 * pendulums[i].getB1().getM() +
                     pendulums[i].getB2().getM() -
                     pendulums[i].getB2().getM() *
-                        cos(2 * pendulums[i].getB1().getA() - 2 * pendulums[i].getB2().getA()));
-            pendulums[i].getB1().setA_A((num / den) * friction);
+                        cos(
+                            2 *
+                                pendulums[i]
+                                    .getB1()
+                                    .getA() -
+                                2 *
+                                    pendulums[i]
+                                        .getB2()
+                                        .getA()
+                        ));
+            pendulums[i]
+                .getB1()
+                .setA_A((num / den) * friction);
 
-            num1 = 2 * sin(pendulums[i].getB1().getA() - pendulums[i].getB2().getA());
+            num1 =
+                2 *
+                sin(
+                    pendulums[i].getB1().getA() -
+                        pendulums[i]
+                            .getB2()
+                            .getA()
+                );
             num2 =
                 pendulums[i].getB1().getA_V() *
                 pendulums[i].getB1().getA_V() *
                 pendulums[i].getB1().getL() *
-                (pendulums[i].getB1().getM() + pendulums[i].getB2().getM());
+                (pendulums[i].getB1().getM() +
+                    pendulums[i].getB2().getM());
             num3 =
                 g *
-                (pendulums[i].getB1().getM() + pendulums[i].getB2().getM()) *
+                (pendulums[i].getB1().getM() +
+                    pendulums[i].getB2().getM()) *
                 cos(pendulums[i].getB1().getA());
             num4 =
                 pendulums[i].getB2().getA_V() *
                 pendulums[i].getB2().getA_V() *
                 pendulums[i].getB2().getL() *
                 pendulums[i].getB2().getM() *
-                cos(pendulums[i].getB1().getA() - pendulums[i].getB2().getA());
+                cos(
+                    pendulums[i].getB1().getA() -
+                        pendulums[i]
+                            .getB2()
+                            .getA()
+                );
             num = num1 * (num2 + num3 + num4);
             den =
                 pendulums[i].getB2().getL() *
                 (2 * pendulums[i].getB1().getM() +
                     pendulums[i].getB2().getM() -
                     pendulums[i].getB2().getM() *
-                        cos(2 * pendulums[i].getB1().getA() - 2 * pendulums[i].getB2().getA()));
-            pendulums[i].getB2().setA_A((num / den) * friction);
+                        cos(
+                            2 *
+                                pendulums[i]
+                                    .getB1()
+                                    .getA() -
+                                2 *
+                                    pendulums[i]
+                                        .getB2()
+                                        .getA()
+                        ));
+            pendulums[i]
+                .getB2()
+                .setA_A((num / den) * friction);
 
             pendulums[i]
                 .getB1()
-                .setA_V(pendulums[i].getB1().getA_V() + pendulums[i].getB1().getA_A());
+                .setA_V(
+                    pendulums[i]
+                        .getB1()
+                        .getA_V() +
+                        pendulums[i]
+                            .getB1()
+                            .getA_A()
+                );
             pendulums[i]
                 .getB2()
-                .setA_V(pendulums[i].getB2().getA_V() + pendulums[i].getB2().getA_A());
+                .setA_V(
+                    pendulums[i]
+                        .getB2()
+                        .getA_V() +
+                        pendulums[i]
+                            .getB2()
+                            .getA_A()
+                );
 
-            pendulums[i].getB1().setA(pendulums[i].getB1().getA() + pendulums[i].getB1().getA_V());
-            pendulums[i].getB2().setA(pendulums[i].getB2().getA() + pendulums[i].getB2().getA_V());
+            pendulums[i]
+                .getB1()
+                .setA(
+                    pendulums[i].getB1().getA() +
+                        pendulums[i]
+                            .getB1()
+                            .getA_V()
+                );
+            pendulums[i]
+                .getB2()
+                .setA(
+                    pendulums[i].getB2().getA() +
+                        pendulums[i]
+                            .getB2()
+                            .getA_V()
+                );
 
             pendulums[i].show();
         }

@@ -39,17 +39,24 @@ function defaultSetup() {
 }
 
 function windowResized() {
-    var canvH = windowHeight - headerH - footerH - 30;
+    var canvH =
+        windowHeight - headerH - footerH - 30;
     var canvW = windowWidth;
-    var calcW = canvH * (aspectRatioTop / aspectRatioBottom);
+    var calcW =
+        canvH *
+        (aspectRatioTop / aspectRatioBottom);
 
     // Maintain aspect ratio based off height
     if (calcW > canvW) {
         // Width is limiting factor
-        canvH = canvW / (aspectRatioTop / aspectRatioBottom);
+        canvH =
+            canvW /
+            (aspectRatioTop / aspectRatioBottom);
     } else {
         // Height is limiting factor
-        canvW = canvH * (aspectRatioTop / aspectRatioBottom);
+        canvW =
+            canvH *
+            (aspectRatioTop / aspectRatioBottom);
     }
 
     // Set the "too small" flag

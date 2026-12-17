@@ -39,17 +39,24 @@ function defaultSetup() {
 }
 
 function windowResized() {
-    var canvH = windowHeight - headerH - footerH - 30;
+    var canvH =
+        windowHeight - headerH - footerH - 30;
     var canvW = windowWidth;
-    var calcW = canvH * (aspectRatioTop / aspectRatioBottom);
+    var calcW =
+        canvH *
+        (aspectRatioTop / aspectRatioBottom);
 
     // Maintain 16:9 ratio based off height
     if (calcW > canvW) {
         // Width is limiting factor
-        canvH = canvW / (aspectRatioTop / aspectRatioBottom);
+        canvH =
+            canvW /
+            (aspectRatioTop / aspectRatioBottom);
     } else {
         // Height is limiting factor
-        canvW = canvH * (aspectRatioTop / aspectRatioBottom);
+        canvW =
+            canvH *
+            (aspectRatioTop / aspectRatioBottom);
     }
 
     // Set the "too small" flag
@@ -102,7 +109,13 @@ var delayTimeMS = 1;
 var gridOn = true;
 var lineOpacity = 1;
 
-function linePiece(dir, startX, startY, endX, endY) {
+function linePiece(
+    dir,
+    startX,
+    startY,
+    endX,
+    endY
+) {
     this.direction = dir; // # from 1-4 representing North, East, South, West
     this.startX = startX;
     this.startY = startY;
@@ -114,13 +127,16 @@ var lineList = [];
 
 // A sleep function called with "await sleep(x)" in async functions
 function sleep(ms) {
-    return new Promise((resolve) => setTimeout(resolve, ms));
+    return new Promise((resolve) =>
+        setTimeout(resolve, ms)
+    );
 }
 
 // This simulates Brownian motion in the limit
 function setup() {
     // Setup UI
-    let ctrlBox = document.getElementById("controlBox");
+    let ctrlBox =
+        document.getElementById("controlBox");
 
     qualitySlider = createSlider(100, 300, 300);
     qualitySlider.parent(ctrlBox);
@@ -143,8 +159,10 @@ async function randomWalk() {
         currentLine.startX = middleW;
         currentLine.startY = middleH;
     } else {
-        currentLine.startX = lineList[lineList.length - 1].endX;
-        currentLine.startY = lineList[lineList.length - 1].endY;
+        currentLine.startX =
+            lineList[lineList.length - 1].endX;
+        currentLine.startY =
+            lineList[lineList.length - 1].endY;
     }
     currentLine.direction = floor(random(1, 5));
 
@@ -156,13 +174,15 @@ async function randomWalk() {
             currentLine.startY = height;
         }
         currentLine.endX = currentLine.startX;
-        currentLine.endY = currentLine.startY - stepLengthH;
+        currentLine.endY =
+            currentLine.startY - stepLengthH;
     } else if (currentLine.direction == 2) {
         // East
         if (currentLine.startX >= width) {
             currentLine.startX = 0;
         }
-        currentLine.endX = currentLine.startX + stepLengthW;
+        currentLine.endX =
+            currentLine.startX + stepLengthW;
         currentLine.endY = currentLine.startY;
     } else if (currentLine.direction == 3) {
         // South
@@ -170,13 +190,15 @@ async function randomWalk() {
             currentLine.startY = 0;
         }
         currentLine.endX = currentLine.startX;
-        currentLine.endY = currentLine.startY + stepLengthH;
+        currentLine.endY =
+            currentLine.startY + stepLengthH;
     } else {
         // West
         if (currentLine.startX <= 0) {
             currentLine.startX = width;
         }
-        currentLine.endX = currentLine.startX - stepLengthW;
+        currentLine.endX =
+            currentLine.startX - stepLengthW;
         currentLine.endY = currentLine.startY;
     }
 
@@ -202,14 +224,24 @@ function drawGrid() {
     if (gridOn) {
         for (let i = 1; i < stepsW; i++) {
             // Draw vertical lines
-            line(stepLengthW * i, 0, stepLengthW * i, height);
+            line(
+                stepLengthW * i,
+                0,
+                stepLengthW * i,
+                height
+            );
         }
     }
 
-    let stepsH = stepsW / (aspectRatioTop / aspectRatioBottom);
+    let stepsH =
+        stepsW /
+        (aspectRatioTop / aspectRatioBottom);
     // Get rid of extra part-steps by stretching vertically
     if (stepsH - floor(stepsH) != 0) {
-        let extraLength = ((stepsH - floor(stepsH)) * stepLengthW) / floor(stepsH);
+        let extraLength =
+            ((stepsH - floor(stepsH)) *
+                stepLengthW) /
+            floor(stepsH);
         stepLengthH = stepLengthW + extraLength;
     } else {
         stepLengthH = stepLengthW;
@@ -218,7 +250,12 @@ function drawGrid() {
     if (gridOn) {
         for (let i = 1; i < floor(stepsH); i++) {
             // Draw horizontal lines
-            line(0, stepLengthH * i, width, stepLengthH * i);
+            line(
+                0,
+                stepLengthH * i,
+                width,
+                stepLengthH * i
+            );
         }
     }
 
@@ -240,10 +277,23 @@ function draw() {
 
         colorMode(HSB);
         strokeWeight(3);
-        lineList.forEach(function (item, index, array) {
-            let hue = map(item.startX, 0, width, 0, 360);
-            stroke(hue, 100, 50);
-            line(item.startX, item.startY, item.endX, item.endY);
-        });
+        lineList.forEach(
+            function (item, index, array) {
+                let hue = map(
+                    item.startX,
+                    0,
+                    width,
+                    0,
+                    360
+                );
+                stroke(hue, 100, 50);
+                line(
+                    item.startX,
+                    item.startY,
+                    item.endX,
+                    item.endY
+                );
+            }
+        );
     }
 }

@@ -39,17 +39,24 @@ function defaultSetup() {
 }
 
 function windowResized() {
-    var canvH = windowHeight - headerH - footerH - 30;
+    var canvH =
+        windowHeight - headerH - footerH - 30;
     var canvW = windowWidth;
-    var calcW = canvH * (aspectRatioTop / aspectRatioBottom);
+    var calcW =
+        canvH *
+        (aspectRatioTop / aspectRatioBottom);
 
     // Maintain 16:9 ratio based off height
     if (calcW > canvW) {
         // Width is limiting factor
-        canvH = canvW / (aspectRatioTop / aspectRatioBottom);
+        canvH =
+            canvW /
+            (aspectRatioTop / aspectRatioBottom);
     } else {
         // Height is limiting factor
-        canvW = canvH * (aspectRatioTop / aspectRatioBottom);
+        canvW =
+            canvH *
+            (aspectRatioTop / aspectRatioBottom);
     }
 
     // Set the "too small" flag
@@ -103,7 +110,9 @@ function setup() {
 
 let fontFamily;
 function preload() {
-    fontFamily = loadFont("Sketches/WelcomeScreen/BERNHC.TTF");
+    fontFamily = loadFont(
+        "Sketches/WelcomeScreen/BERNHC.TTF"
+    );
 }
 
 function makeSphere() {
@@ -113,11 +122,23 @@ function makeSphere() {
         let longitude = map(i, 0, total, -PI, PI);
         globe[i] = new Array(total);
         for (let j = 0; j < total; j++) {
-            let latitude = map(j, 0, total - 1, -HALF_PI, HALF_PI);
-            let pntX = sin(longitude) * cos(latitude);
-            let pntY = sin(longitude) * sin(latitude);
+            let latitude = map(
+                j,
+                0,
+                total - 1,
+                -HALF_PI,
+                HALF_PI
+            );
+            let pntX =
+                sin(longitude) * cos(latitude);
+            let pntY =
+                sin(longitude) * sin(latitude);
             let pntZ = cos(longitude);
-            globe[i][j] = createVector(pntX, pntY, pntZ);
+            globe[i][j] = createVector(
+                pntX,
+                pntY,
+                pntZ
+            );
         }
     }
     return globe;
@@ -160,7 +181,13 @@ function draw() {
                 v2 = sphere_[0][j];
             }
             colorMode(HSB);
-            let brightness = map(v1.mag(), min, max, 0, 100);
+            let brightness = map(
+                v1.mag(),
+                min,
+                max,
+                0,
+                100
+            );
             if (i % 2 == 0) {
                 v1.setMag(r1);
                 v2.setMag(r1);
@@ -185,7 +212,11 @@ function draw() {
 
     textAlign(CENTER, CENTER);
     fill(255);
-    text("welcome", height / 200, -height / 25 + height / 200);
+    text(
+        "welcome",
+        height / 200,
+        -height / 25 + height / 200
+    );
 
     fill(0);
     text("welcome", 0, -height / 25);

@@ -131,7 +131,8 @@ body {
 .icon {
     -webkit-transform-origin: 50% 50%;
     transform-origin: 50% 50%;
-    -webkit-transition: -webkit-transform 200ms ease-out;
+    -webkit-transition: -webkit-transform 200ms
+        ease-out;
     transition: -webkit-transform 200ms ease-out;
     transition: transform 200ms ease-out;
     transition:

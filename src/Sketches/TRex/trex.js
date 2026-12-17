@@ -12,24 +12,38 @@
      * @constructor
      * @export
      */
-    function Runner(outerContainerId, opt_config) {
+    function Runner(
+        outerContainerId,
+        opt_config
+    ) {
         // Singleton
         if (Runner.instance_) {
             return Runner.instance_;
         }
         Runner.instance_ = this;
 
-        this.outerContainerEl = document.querySelector(outerContainerId);
+        this.outerContainerEl =
+            document.querySelector(
+                outerContainerId
+            );
         this.containerEl = null;
         this.snackbarEl = null;
-        this.detailsButton = this.outerContainerEl.querySelector("#details-button");
+        this.detailsButton =
+            this.outerContainerEl.querySelector(
+                "#details-button"
+            );
 
         this.config = opt_config || Runner.config;
 
-        this.dimensions = Runner.defaultDimensions;
+        this.dimensions =
+            Runner.defaultDimensions;
 
         // Set height of container
-        document.getElementById("gameBox").style.height = Runner.defaultDimensions.HEIGHT + "px";
+        document.getElementById(
+            "gameBox"
+        ).style.height =
+            Runner.defaultDimensions.HEIGHT +
+            "px";
 
         this.canvas = null;
         this.canvasCtx = null;
@@ -89,13 +103,19 @@
     var IS_HIDPI = window.devicePixelRatio > 1;
 
     /** @const */
-    var IS_IOS = /iPad|iPhone|iPod/.test(window.navigator.platform);
+    var IS_IOS = /iPad|iPhone|iPod/.test(
+        window.navigator.platform
+    );
 
     /** @const */
-    var IS_MOBILE = /Android/.test(window.navigator.userAgent) || IS_IOS;
+    var IS_MOBILE =
+        /Android/.test(
+            window.navigator.userAgent
+        ) || IS_IOS;
 
     /** @const */
-    var IS_TOUCH_ENABLED = "ontouchstart" in window;
+    var IS_TOUCH_ENABLED =
+        "ontouchstart" in window;
 
     /**
      * Default game configuration.
@@ -226,18 +246,28 @@
          * @param {string} setting
          * @param {*} value
          */
-        updateConfigSetting: function (setting, value) {
-            if (setting in this.config && value != undefined) {
+        updateConfigSetting: function (
+            setting,
+            value
+        ) {
+            if (
+                setting in this.config &&
+                value != undefined
+            ) {
                 this.config[setting] = value;
 
                 switch (setting) {
                     case "GRAVITY":
                     case "MIN_JUMP_HEIGHT":
                     case "SPEED_DROP_COEFFICIENT":
-                        this.tRex.config[setting] = value;
+                        this.tRex.config[
+                            setting
+                        ] = value;
                         break;
                     case "INITIAL_JUMP_VELOCITY":
-                        this.tRex.setJumpVelocity(value);
+                        this.tRex.setJumpVelocity(
+                            value
+                        );
                         break;
                     case "SPEED":
                         this.setSpeed(value);
@@ -252,18 +282,29 @@
          */
         loadImages: function () {
             if (IS_HIDPI) {
-                Runner.imageSprite = document.getElementById("offline-resources-2x");
-                this.spriteDef = Runner.spriteDefinition.HDPI;
+                Runner.imageSprite =
+                    document.getElementById(
+                        "offline-resources-2x"
+                    );
+                this.spriteDef =
+                    Runner.spriteDefinition.HDPI;
             } else {
-                Runner.imageSprite = document.getElementById("offline-resources-1x");
-                this.spriteDef = Runner.spriteDefinition.LDPI;
+                Runner.imageSprite =
+                    document.getElementById(
+                        "offline-resources-1x"
+                    );
+                this.spriteDef =
+                    Runner.spriteDefinition.LDPI;
             }
 
             if (Runner.imageSprite.complete) {
                 this.init();
             } else {
                 // If the images are not yet loaded, add a listener.
-                Runner.imageSprite.addEventListener(Runner.events.LOAD, this.init.bind(this));
+                Runner.imageSprite.addEventListener(
+                    Runner.events.LOAD,
+                    this.init.bind(this)
+                );
             }
         },
 
@@ -272,22 +313,37 @@
          */
         loadSounds: function () {
             if (!IS_IOS) {
-                this.audioContext = new AudioContext();
+                this.audioContext =
+                    new AudioContext();
 
-                var resourceTemplate = document.getElementById(
-                    this.config.RESOURCE_TEMPLATE_ID
-                ).content;
+                var resourceTemplate =
+                    document.getElementById(
+                        this.config
+                            .RESOURCE_TEMPLATE_ID
+                    ).content;
 
                 for (var sound in Runner.sounds) {
-                    var soundSrc = resourceTemplate.getElementById(Runner.sounds[sound]).src;
-                    soundSrc = soundSrc.substr(soundSrc.indexOf(",") + 1);
-                    var buffer = decodeBase64ToArrayBuffer(soundSrc);
+                    var soundSrc =
+                        resourceTemplate.getElementById(
+                            Runner.sounds[sound]
+                        ).src;
+                    soundSrc = soundSrc.substr(
+                        soundSrc.indexOf(",") + 1
+                    );
+                    var buffer =
+                        decodeBase64ToArrayBuffer(
+                            soundSrc
+                        );
 
                     // Async, so no guarantee of order in array.
                     this.audioContext.decodeAudioData(
                         buffer,
-                        function (index, audioData) {
-                            this.soundFx[index] = audioData;
+                        function (
+                            index,
+                            audioData
+                        ) {
+                            this.soundFx[index] =
+                                audioData;
                         }.bind(this, sound)
                     );
                 }
@@ -299,14 +355,24 @@
          * @param {number} opt_speed
          */
         setSpeed: function (opt_speed) {
-            var speed = opt_speed || this.currentSpeed;
+            var speed =
+                opt_speed || this.currentSpeed;
 
             // Reduce the speed on smaller mobile screens.
-            if (this.dimensions.WIDTH < DEFAULT_WIDTH) {
+            if (
+                this.dimensions.WIDTH <
+                DEFAULT_WIDTH
+            ) {
                 var mobileSpeed =
-                    ((speed * this.dimensions.WIDTH) / DEFAULT_WIDTH) *
-                    this.config.MOBILE_SPEED_COEFFICIENT;
-                this.currentSpeed = mobileSpeed > speed ? speed : mobileSpeed;
+                    ((speed *
+                        this.dimensions.WIDTH) /
+                        DEFAULT_WIDTH) *
+                    this.config
+                        .MOBILE_SPEED_COEFFICIENT;
+                this.currentSpeed =
+                    mobileSpeed > speed
+                        ? speed
+                        : mobileSpeed;
             } else if (opt_speed) {
                 this.currentSpeed = opt_speed;
             }
@@ -319,8 +385,10 @@
             this.adjustDimensions();
             this.setSpeed();
 
-            this.containerEl = document.createElement("div");
-            this.containerEl.className = Runner.classes.CONTAINER;
+            this.containerEl =
+                document.createElement("div");
+            this.containerEl.className =
+                Runner.classes.CONTAINER;
 
             // Player canvas container.
             this.canvas = createCanvas(
@@ -330,10 +398,13 @@
                 Runner.classes.PLAYER
             );
 
-            this.canvasCtx = this.canvas.getContext("2d");
+            this.canvasCtx =
+                this.canvas.getContext("2d");
             this.canvasCtx.fillStyle = "#f7f7f7";
             this.canvasCtx.fill();
-            Runner.updateCanvasScaling(this.canvas);
+            Runner.updateCanvasScaling(
+                this.canvas
+            );
 
             // Horizon contains clouds, obstacles and the ground.
             this.horizon = new Horizon(
@@ -344,16 +415,22 @@
             );
 
             // Distance meter
-            this.distanceMeter = new DistanceMeter(
-                this.canvas,
-                this.spriteDef.TEXT_SPRITE,
-                this.dimensions.WIDTH
-            );
+            this.distanceMeter =
+                new DistanceMeter(
+                    this.canvas,
+                    this.spriteDef.TEXT_SPRITE,
+                    this.dimensions.WIDTH
+                );
 
             // Draw t-rex
-            this.tRex = new Trex(this.canvas, this.spriteDef.TREX);
+            this.tRex = new Trex(
+                this.canvas,
+                this.spriteDef.TREX
+            );
 
-            this.outerContainerEl.appendChild(this.containerEl);
+            this.outerContainerEl.appendChild(
+                this.containerEl
+            );
 
             if (IS_MOBILE) {
                 this.createTouchController();
@@ -362,16 +439,23 @@
             this.startListening();
             this.update();
 
-            window.addEventListener(Runner.events.RESIZE, this.debounceResize.bind(this));
+            window.addEventListener(
+                Runner.events.RESIZE,
+                this.debounceResize.bind(this)
+            );
         },
 
         /**
          * Create the touch controller. A div that covers whole screen.
          */
         createTouchController: function () {
-            this.touchController = document.createElement("div");
-            this.touchController.className = Runner.classes.TOUCH_CONTROLLER;
-            this.outerContainerEl.appendChild(this.touchController);
+            this.touchController =
+                document.createElement("div");
+            this.touchController.className =
+                Runner.classes.TOUCH_CONTROLLER;
+            this.outerContainerEl.appendChild(
+                this.touchController
+            );
         },
 
         /**
@@ -379,7 +463,12 @@
          */
         debounceResize: function () {
             if (!this.resizeTimerId_) {
-                this.resizeTimerId_ = setInterval(this.adjustDimensions.bind(this), 250);
+                this.resizeTimerId_ = setInterval(
+                    this.adjustDimensions.bind(
+                        this
+                    ),
+                    250
+                );
             }
         },
 
@@ -390,36 +479,72 @@
             clearInterval(this.resizeTimerId_);
             this.resizeTimerId_ = null;
 
-            var boxStyles = window.getComputedStyle(this.outerContainerEl);
-            var padding = Number(boxStyles.paddingLeft.substr(0, boxStyles.paddingLeft.length - 2));
+            var boxStyles =
+                window.getComputedStyle(
+                    this.outerContainerEl
+                );
+            var padding = Number(
+                boxStyles.paddingLeft.substr(
+                    0,
+                    boxStyles.paddingLeft.length -
+                        2
+                )
+            );
 
-            this.dimensions.WIDTH = this.outerContainerEl.offsetWidth - padding * 2;
+            this.dimensions.WIDTH =
+                this.outerContainerEl
+                    .offsetWidth -
+                padding * 2;
 
             // Redraw the elements back onto the canvas.
             if (this.canvas) {
-                this.canvas.width = this.dimensions.WIDTH;
-                this.canvas.height = this.dimensions.HEIGHT;
+                this.canvas.width =
+                    this.dimensions.WIDTH;
+                this.canvas.height =
+                    this.dimensions.HEIGHT;
 
-                Runner.updateCanvasScaling(this.canvas);
+                Runner.updateCanvasScaling(
+                    this.canvas
+                );
 
-                this.distanceMeter.calcXPos(this.dimensions.WIDTH);
+                this.distanceMeter.calcXPos(
+                    this.dimensions.WIDTH
+                );
                 this.clearCanvas();
                 this.horizon.update(0, 0, true);
                 this.tRex.update(0);
 
                 // Outer container and distance meter.
-                if (this.playing || this.crashed || this.paused) {
-                    this.containerEl.style.width = this.dimensions.WIDTH + "px";
-                    this.containerEl.style.height = this.dimensions.HEIGHT + "px";
-                    this.distanceMeter.update(0, Math.ceil(this.distanceRan));
+                if (
+                    this.playing ||
+                    this.crashed ||
+                    this.paused
+                ) {
+                    this.containerEl.style.width =
+                        this.dimensions.WIDTH +
+                        "px";
+                    this.containerEl.style.height =
+                        this.dimensions.HEIGHT +
+                        "px";
+                    this.distanceMeter.update(
+                        0,
+                        Math.ceil(
+                            this.distanceRan
+                        )
+                    );
                     this.stop();
                 } else {
                     this.tRex.draw(0, 0);
                 }
 
                 // Game over panel.
-                if (this.crashed && this.gameOverPanel) {
-                    this.gameOverPanel.updateDimensions(this.dimensions.WIDTH);
+                if (
+                    this.crashed &&
+                    this.gameOverPanel
+                ) {
+                    this.gameOverPanel.updateDimensions(
+                        this.dimensions.WIDTH
+                    );
                     this.gameOverPanel.draw();
                 }
             }
@@ -430,7 +555,10 @@
          * Canvas container width expands out to the full width.
          */
         playIntro: function () {
-            if (!this.activated && !this.crashed) {
+            if (
+                !this.activated &&
+                !this.crashed
+            ) {
                 this.playingIntro = true;
                 this.tRex.playingIntro = true;
 
@@ -447,7 +575,10 @@
 
                 // create a style sheet to put the keyframe rule in
                 // and then place the style sheet in the html head
-                var sheet = document.createElement("style");
+                var sheet =
+                    document.createElement(
+                        "style"
+                    );
                 sheet.innerHTML = keyframes;
                 document.head.appendChild(sheet);
 
@@ -456,8 +587,10 @@
                     this.startGame.bind(this)
                 );
 
-                this.containerEl.style.webkitAnimation = "intro .4s ease-out 1 both";
-                this.containerEl.style.width = this.dimensions.WIDTH + "px";
+                this.containerEl.style.webkitAnimation =
+                    "intro .4s ease-out 1 both";
+                this.containerEl.style.width =
+                    this.dimensions.WIDTH + "px";
 
                 // if (this.touchController) {
                 //     this.outerContainerEl.appendChild(this.touchController);
@@ -476,19 +609,34 @@
             this.runningTime = 0;
             this.playingIntro = false;
             this.tRex.playingIntro = false;
-            this.containerEl.style.webkitAnimation = "";
+            this.containerEl.style.webkitAnimation =
+                "";
             this.playCount++;
 
             // Handle tabbing off the page. Pause the current game.
-            document.addEventListener(Runner.events.VISIBILITY, this.onVisibilityChange.bind(this));
+            document.addEventListener(
+                Runner.events.VISIBILITY,
+                this.onVisibilityChange.bind(this)
+            );
 
-            window.addEventListener(Runner.events.BLUR, this.onVisibilityChange.bind(this));
+            window.addEventListener(
+                Runner.events.BLUR,
+                this.onVisibilityChange.bind(this)
+            );
 
-            window.addEventListener(Runner.events.FOCUS, this.onVisibilityChange.bind(this));
+            window.addEventListener(
+                Runner.events.FOCUS,
+                this.onVisibilityChange.bind(this)
+            );
         },
 
         clearCanvas: function () {
-            this.canvasCtx.clearRect(0, 0, this.dimensions.WIDTH, this.dimensions.HEIGHT);
+            this.canvasCtx.clearRect(
+                0,
+                0,
+                this.dimensions.WIDTH,
+                this.dimensions.HEIGHT
+            );
         },
 
         /**
@@ -498,72 +646,122 @@
             this.updatePending = false;
 
             var now = getTimeStamp();
-            var deltaTime = now - (this.time || now);
+            var deltaTime =
+                now - (this.time || now);
             this.time = now;
 
             if (this.playing) {
                 this.clearCanvas();
 
                 if (this.tRex.jumping) {
-                    this.tRex.updateJump(deltaTime);
+                    this.tRex.updateJump(
+                        deltaTime
+                    );
                 }
 
                 this.runningTime += deltaTime;
-                var hasObstacles = this.runningTime > this.config.CLEAR_TIME;
+                var hasObstacles =
+                    this.runningTime >
+                    this.config.CLEAR_TIME;
 
                 // First jump triggers the intro.
-                if (this.tRex.jumpCount == 1 && !this.playingIntro) {
+                if (
+                    this.tRex.jumpCount == 1 &&
+                    !this.playingIntro
+                ) {
                     this.playIntro();
                 }
 
                 // The horizon doesn't move until the intro is over.
                 if (this.playingIntro) {
-                    this.horizon.update(0, this.currentSpeed, hasObstacles);
+                    this.horizon.update(
+                        0,
+                        this.currentSpeed,
+                        hasObstacles
+                    );
                 } else {
-                    deltaTime = !this.activated ? 0 : deltaTime;
-                    this.horizon.update(deltaTime, this.currentSpeed, hasObstacles, this.inverted);
+                    deltaTime = !this.activated
+                        ? 0
+                        : deltaTime;
+                    this.horizon.update(
+                        deltaTime,
+                        this.currentSpeed,
+                        hasObstacles,
+                        this.inverted
+                    );
                 }
 
                 // Check for collisions.
                 var collision =
-                    hasObstacles && checkForCollision(this.horizon.obstacles[0], this.tRex);
+                    hasObstacles &&
+                    checkForCollision(
+                        this.horizon.obstacles[0],
+                        this.tRex
+                    );
 
                 if (!collision) {
-                    this.distanceRan += (this.currentSpeed * deltaTime) / this.msPerFrame;
+                    this.distanceRan +=
+                        (this.currentSpeed *
+                            deltaTime) /
+                        this.msPerFrame;
 
-                    if (this.currentSpeed < this.config.MAX_SPEED) {
-                        this.currentSpeed += this.config.ACCELERATION;
+                    if (
+                        this.currentSpeed <
+                        this.config.MAX_SPEED
+                    ) {
+                        this.currentSpeed +=
+                            this.config.ACCELERATION;
                     }
                 } else {
                     this.gameOver();
                 }
 
-                var playAchievementSound = this.distanceMeter.update(
-                    deltaTime,
-                    Math.ceil(this.distanceRan)
-                );
+                var playAchievementSound =
+                    this.distanceMeter.update(
+                        deltaTime,
+                        Math.ceil(
+                            this.distanceRan
+                        )
+                    );
 
                 if (playAchievementSound) {
-                    this.playSound(this.soundFx.SCORE);
+                    this.playSound(
+                        this.soundFx.SCORE
+                    );
                 }
 
                 // Night mode.
-                if (this.invertTimer > this.config.INVERT_FADE_DURATION) {
+                if (
+                    this.invertTimer >
+                    this.config
+                        .INVERT_FADE_DURATION
+                ) {
                     this.invertTimer = 0;
                     this.invertTrigger = false;
                     this.invert();
                 } else if (this.invertTimer) {
                     this.invertTimer += deltaTime;
                 } else {
-                    var actualDistance = this.distanceMeter.getActualDistance(
-                        Math.ceil(this.distanceRan)
-                    );
+                    var actualDistance =
+                        this.distanceMeter.getActualDistance(
+                            Math.ceil(
+                                this.distanceRan
+                            )
+                        );
 
                     if (actualDistance > 0) {
-                        this.invertTrigger = !(actualDistance % this.config.INVERT_DISTANCE);
+                        this.invertTrigger = !(
+                            actualDistance %
+                            this.config
+                                .INVERT_DISTANCE
+                        );
 
-                        if (this.invertTrigger && this.invertTimer === 0) {
-                            this.invertTimer += deltaTime;
+                        if (
+                            this.invertTrigger &&
+                            this.invertTimer === 0
+                        ) {
+                            this.invertTimer +=
+                                deltaTime;
                             this.invert();
                         }
                     }
@@ -572,7 +770,10 @@
 
             if (
                 this.playing ||
-                (!this.activated && this.tRex.blinkCount < Runner.config.MAX_BLINK_COUNT)
+                (!this.activated &&
+                    this.tRex.blinkCount <
+                        Runner.config
+                            .MAX_BLINK_COUNT)
             ) {
                 this.tRex.update(deltaTime);
                 this.scheduleNextUpdate();
@@ -604,18 +805,39 @@
          */
         startListening: function () {
             // Keys.
-            document.addEventListener(Runner.events.KEYDOWN, this);
-            document.addEventListener(Runner.events.KEYUP, this);
+            document.addEventListener(
+                Runner.events.KEYDOWN,
+                this
+            );
+            document.addEventListener(
+                Runner.events.KEYUP,
+                this
+            );
 
             if (IS_MOBILE) {
                 // Mobile only touch devices.
-                this.touchController.addEventListener(Runner.events.TOUCHSTART, this);
-                this.touchController.addEventListener(Runner.events.TOUCHEND, this);
-                this.containerEl.addEventListener(Runner.events.TOUCHSTART, this);
+                this.touchController.addEventListener(
+                    Runner.events.TOUCHSTART,
+                    this
+                );
+                this.touchController.addEventListener(
+                    Runner.events.TOUCHEND,
+                    this
+                );
+                this.containerEl.addEventListener(
+                    Runner.events.TOUCHSTART,
+                    this
+                );
             } else {
                 // Mouse.
-                document.addEventListener(Runner.events.MOUSEDOWN, this);
-                document.addEventListener(Runner.events.MOUSEUP, this);
+                document.addEventListener(
+                    Runner.events.MOUSEDOWN,
+                    this
+                );
+                document.addEventListener(
+                    Runner.events.MOUSEUP,
+                    this
+                );
             }
         },
 
@@ -623,16 +845,37 @@
          * Remove all listeners.
          */
         stopListening: function () {
-            document.removeEventListener(Runner.events.KEYDOWN, this);
-            document.removeEventListener(Runner.events.KEYUP, this);
+            document.removeEventListener(
+                Runner.events.KEYDOWN,
+                this
+            );
+            document.removeEventListener(
+                Runner.events.KEYUP,
+                this
+            );
 
             if (IS_MOBILE) {
-                this.touchController.removeEventListener(Runner.events.TOUCHSTART, this);
-                this.touchController.removeEventListener(Runner.events.TOUCHEND, this);
-                this.containerEl.removeEventListener(Runner.events.TOUCHSTART, this);
+                this.touchController.removeEventListener(
+                    Runner.events.TOUCHSTART,
+                    this
+                );
+                this.touchController.removeEventListener(
+                    Runner.events.TOUCHEND,
+                    this
+                );
+                this.containerEl.removeEventListener(
+                    Runner.events.TOUCHSTART,
+                    this
+                );
             } else {
-                document.removeEventListener(Runner.events.MOUSEDOWN, this);
-                document.removeEventListener(Runner.events.MOUSEUP, this);
+                document.removeEventListener(
+                    Runner.events.MOUSEDOWN,
+                    this
+                );
+                document.removeEventListener(
+                    Runner.events.MOUSEUP,
+                    this
+                );
             }
         },
 
@@ -649,38 +892,63 @@
             if (e.target != this.detailsButton) {
                 if (
                     !this.crashed &&
-                    (Runner.keycodes.JUMP[e.keyCode] || e.type == Runner.events.TOUCHSTART)
+                    (Runner.keycodes.JUMP[
+                        e.keyCode
+                    ] ||
+                        e.type ==
+                            Runner.events
+                                .TOUCHSTART)
                 ) {
                     if (!this.playing) {
                         this.loadSounds();
                         this.playing = true;
                         this.update();
-                        if (window.errorPageController) {
+                        if (
+                            window.errorPageController
+                        ) {
                             errorPageController.trackEasterEgg();
                         }
                     }
                     //  Play sound effect and jump on starting the game for the first time.
-                    if (!this.tRex.jumping && !this.tRex.ducking) {
-                        this.playSound(this.soundFx.BUTTON_PRESS);
-                        this.tRex.startJump(this.currentSpeed);
+                    if (
+                        !this.tRex.jumping &&
+                        !this.tRex.ducking
+                    ) {
+                        this.playSound(
+                            this.soundFx
+                                .BUTTON_PRESS
+                        );
+                        this.tRex.startJump(
+                            this.currentSpeed
+                        );
                     }
                 }
 
                 if (
                     this.crashed &&
-                    e.type == Runner.events.TOUCHSTART &&
-                    e.currentTarget == this.containerEl
+                    e.type ==
+                        Runner.events
+                            .TOUCHSTART &&
+                    e.currentTarget ==
+                        this.containerEl
                 ) {
                     this.restart();
                 }
             }
 
-            if (this.playing && !this.crashed && Runner.keycodes.DUCK[e.keyCode]) {
+            if (
+                this.playing &&
+                !this.crashed &&
+                Runner.keycodes.DUCK[e.keyCode]
+            ) {
                 e.preventDefault();
                 if (this.tRex.jumping) {
                     // Speed drop, activated only when jump key is not pressed.
                     this.tRex.setSpeedDrop();
-                } else if (!this.tRex.jumping && !this.tRex.ducking) {
+                } else if (
+                    !this.tRex.jumping &&
+                    !this.tRex.ducking
+                ) {
                     // Duck.
                     this.tRex.setDuck(true);
                 }
@@ -695,22 +963,33 @@
             var keyCode = String(e.keyCode);
             var isjumpKey =
                 Runner.keycodes.JUMP[keyCode] ||
-                e.type == Runner.events.TOUCHEND ||
+                e.type ==
+                    Runner.events.TOUCHEND ||
                 e.type == Runner.events.MOUSEDOWN;
 
             if (this.isRunning() && isjumpKey) {
                 this.tRex.endJump();
-            } else if (Runner.keycodes.DUCK[keyCode]) {
+            } else if (
+                Runner.keycodes.DUCK[keyCode]
+            ) {
                 this.tRex.speedDrop = false;
                 this.tRex.setDuck(false);
             } else if (this.crashed) {
                 // Check that enough time has elapsed before allowing jump key to restart.
-                var deltaTime = getTimeStamp() - this.time;
+                var deltaTime =
+                    getTimeStamp() - this.time;
 
                 if (
-                    Runner.keycodes.RESTART[keyCode] ||
+                    Runner.keycodes.RESTART[
+                        keyCode
+                    ] ||
                     this.isLeftClickOnCanvas(e) ||
-                    (deltaTime >= this.config.GAMEOVER_CLEAR_TIME && Runner.keycodes.JUMP[keyCode])
+                    (deltaTime >=
+                        this.config
+                            .GAMEOVER_CLEAR_TIME &&
+                        Runner.keycodes.JUMP[
+                            keyCode
+                        ])
                 ) {
                     this.restart();
                 }
@@ -742,7 +1021,10 @@
         scheduleNextUpdate: function () {
             if (!this.updatePending) {
                 this.updatePending = true;
-                this.raqId = requestAnimationFrame(this.update.bind(this));
+                this.raqId =
+                    requestAnimationFrame(
+                        this.update.bind(this)
+                    );
             }
         },
 
@@ -765,24 +1047,36 @@
             this.crashed = true;
             this.distanceMeter.acheivement = false;
 
-            this.tRex.update(100, Trex.status.CRASHED);
+            this.tRex.update(
+                100,
+                Trex.status.CRASHED
+            );
 
             // Game over panel.
             if (!this.gameOverPanel) {
-                this.gameOverPanel = new GameOverPanel(
-                    this.canvas,
-                    this.spriteDef.TEXT_SPRITE,
-                    this.spriteDef.RESTART,
-                    this.dimensions
-                );
+                this.gameOverPanel =
+                    new GameOverPanel(
+                        this.canvas,
+                        this.spriteDef
+                            .TEXT_SPRITE,
+                        this.spriteDef.RESTART,
+                        this.dimensions
+                    );
             } else {
                 this.gameOverPanel.draw();
             }
 
             // Update the high score.
-            if (this.distanceRan > this.highestScore) {
-                this.highestScore = Math.ceil(this.distanceRan);
-                this.distanceMeter.setHighScore(this.highestScore);
+            if (
+                this.distanceRan >
+                this.highestScore
+            ) {
+                this.highestScore = Math.ceil(
+                    this.distanceRan
+                );
+                this.distanceMeter.setHighScore(
+                    this.highestScore
+                );
             }
 
             // Reset the time clock.
@@ -800,7 +1094,10 @@
             if (!this.crashed) {
                 this.playing = true;
                 this.paused = false;
-                this.tRex.update(0, Trex.status.RUNNING);
+                this.tRex.update(
+                    0,
+                    Trex.status.RUNNING
+                );
                 this.time = getTimeStamp();
                 this.update();
             }
@@ -815,12 +1112,18 @@
                 this.distanceRan = 0;
                 this.setSpeed(this.config.SPEED);
                 this.time = getTimeStamp();
-                this.containerEl.classList.remove(Runner.classes.CRASHED);
+                this.containerEl.classList.remove(
+                    Runner.classes.CRASHED
+                );
                 this.clearCanvas();
-                this.distanceMeter.reset(this.highestScore);
+                this.distanceMeter.reset(
+                    this.highestScore
+                );
                 this.horizon.reset();
                 this.tRex.reset();
-                this.playSound(this.soundFx.BUTTON_PRESS);
+                this.playSound(
+                    this.soundFx.BUTTON_PRESS
+                );
                 this.invert(true);
                 this.update();
             }
@@ -834,7 +1137,8 @@
                 document.hidden ||
                 document.webkitHidden ||
                 e.type == "blur" ||
-                document.visibilityState != "visible"
+                document.visibilityState !=
+                    "visible"
             ) {
                 this.stop();
             } else if (!this.crashed) {
@@ -849,9 +1153,12 @@
          */
         playSound: function (soundBuffer) {
             if (soundBuffer) {
-                var sourceNode = this.audioContext.createBufferSource();
+                var sourceNode =
+                    this.audioContext.createBufferSource();
                 sourceNode.buffer = soundBuffer;
-                sourceNode.connect(this.audioContext.destination);
+                sourceNode.connect(
+                    this.audioContext.destination
+                );
                 sourceNode.start(0);
             }
         },
@@ -862,14 +1169,18 @@
          */
         invert: function (reset) {
             if (reset) {
-                document.body.classList.toggle(Runner.classes.INVERTED, false);
+                document.body.classList.toggle(
+                    Runner.classes.INVERTED,
+                    false
+                );
                 this.invertTimer = 0;
                 this.inverted = false;
             } else {
-                this.inverted = document.body.classList.toggle(
-                    Runner.classes.INVERTED,
-                    this.invertTrigger
-                );
+                this.inverted =
+                    document.body.classList.toggle(
+                        Runner.classes.INVERTED,
+                        this.invertTrigger
+                    );
             }
         },
     };
@@ -887,24 +1198,39 @@
      * @param {number} opt_height
      * @return {boolean} Whether the canvas was scaled.
      */
-    Runner.updateCanvasScaling = function (canvas, opt_width, opt_height) {
+    Runner.updateCanvasScaling = function (
+        canvas,
+        opt_width,
+        opt_height
+    ) {
         var context = canvas.getContext("2d");
 
         // Query the various pixel ratios
-        var devicePixelRatio = Math.floor(window.devicePixelRatio) || 1;
-        var backingStoreRatio = Math.floor(context.webkitBackingStorePixelRatio) || 1;
-        var ratio = devicePixelRatio / backingStoreRatio;
+        var devicePixelRatio =
+            Math.floor(window.devicePixelRatio) ||
+            1;
+        var backingStoreRatio =
+            Math.floor(
+                context.webkitBackingStorePixelRatio
+            ) || 1;
+        var ratio =
+            devicePixelRatio / backingStoreRatio;
 
         // Upscale the canvas if the two ratios don't match
-        if (devicePixelRatio !== backingStoreRatio) {
-            var oldWidth = opt_width || canvas.width;
-            var oldHeight = opt_height || canvas.height;
+        if (
+            devicePixelRatio !== backingStoreRatio
+        ) {
+            var oldWidth =
+                opt_width || canvas.width;
+            var oldHeight =
+                opt_height || canvas.height;
 
             canvas.width = oldWidth * ratio;
             canvas.height = oldHeight * ratio;
 
             canvas.style.width = oldWidth + "px";
-            canvas.style.height = oldHeight + "px";
+            canvas.style.height =
+                oldHeight + "px";
 
             // Scale the context to counter the fact that we've manually scaled
             // our canvas element.
@@ -913,8 +1239,10 @@
         } else if (devicePixelRatio == 1) {
             // Reset the canvas width / height. Fixes scaling bug when the page is
             // zoomed and the devicePixelRatio changes accordingly.
-            canvas.style.width = canvas.width + "px";
-            canvas.style.height = canvas.height + "px";
+            canvas.style.width =
+                canvas.width + "px";
+            canvas.style.height =
+                canvas.height + "px";
         }
         return false;
     };
@@ -926,7 +1254,11 @@
      * @param {number}
      */
     function getRandomNum(min, max) {
-        return Math.floor(Math.random() * (max - min + 1)) + min;
+        return (
+            Math.floor(
+                Math.random() * (max - min + 1)
+            ) + min
+        );
     }
 
     /**
@@ -934,7 +1266,10 @@
      * @param {number} duration Duration of the vibration in milliseconds.
      */
     function vibrate(duration) {
-        if (IS_MOBILE && window.navigator.vibrate) {
+        if (
+            IS_MOBILE &&
+            window.navigator.vibrate
+        ) {
             window.navigator.vibrate(duration);
         }
     }
@@ -947,10 +1282,18 @@
      * @param {string} opt_classname
      * @return {HTMLCanvasElement}
      */
-    function createCanvas(container, width, height, opt_classname) {
-        var canvas = document.createElement("canvas");
+    function createCanvas(
+        container,
+        width,
+        height,
+        opt_classname
+    ) {
+        var canvas =
+            document.createElement("canvas");
         canvas.className = opt_classname
-            ? Runner.classes.CANVAS + " " + opt_classname
+            ? Runner.classes.CANVAS +
+              " " +
+              opt_classname
             : Runner.classes.CANVAS;
         canvas.width = width;
         canvas.height = height;
@@ -963,7 +1306,9 @@
      * Decodes the base 64 audio to ArrayBuffer used by Web Audio.
      * @param {string} base64String
      */
-    function decodeBase64ToArrayBuffer(base64String) {
+    function decodeBase64ToArrayBuffer(
+        base64String
+    ) {
         var len = (base64String.length / 4) * 3;
         var str = atob(base64String);
         var arrayBuffer = new ArrayBuffer(len);
@@ -980,7 +1325,9 @@
      * @return {number}
      */
     function getTimeStamp() {
-        return IS_IOS ? new Date().getTime() : performance.now();
+        return IS_IOS
+            ? new Date().getTime()
+            : performance.now();
     }
 
     //******************************************************************************
@@ -993,7 +1340,12 @@
      * @param {!Object} dimensions Canvas dimensions.
      * @constructor
      */
-    function GameOverPanel(canvas, textImgPos, restartImgPos, dimensions) {
+    function GameOverPanel(
+        canvas,
+        textImgPos,
+        restartImgPos,
+        dimensions
+    ) {
         this.canvas = canvas;
         this.canvasCtx = canvas.getContext("2d");
         this.canvasDimensions = dimensions;
@@ -1021,10 +1373,14 @@
          * @param {number} width New canvas width.
          * @param {number} opt_height Optional new canvas height.
          */
-        updateDimensions: function (width, opt_height) {
+        updateDimensions: function (
+            width,
+            opt_height
+        ) {
             this.canvasDimensions.WIDTH = width;
             if (opt_height) {
-                this.canvasDimensions.HEIGHT = opt_height;
+                this.canvasDimensions.HEIGHT =
+                    opt_height;
             }
         },
 
@@ -1032,25 +1388,43 @@
          * Draw the panel.
          */
         draw: function () {
-            var dimensions = GameOverPanel.dimensions;
+            var dimensions =
+                GameOverPanel.dimensions;
 
-            var centerX = this.canvasDimensions.WIDTH / 2;
+            var centerX =
+                this.canvasDimensions.WIDTH / 2;
 
             // Game over text.
             var textSourceX = dimensions.TEXT_X;
             var textSourceY = dimensions.TEXT_Y;
-            var textSourceWidth = dimensions.TEXT_WIDTH;
-            var textSourceHeight = dimensions.TEXT_HEIGHT;
+            var textSourceWidth =
+                dimensions.TEXT_WIDTH;
+            var textSourceHeight =
+                dimensions.TEXT_HEIGHT;
 
-            var textTargetX = Math.round(centerX - dimensions.TEXT_WIDTH / 2);
-            var textTargetY = Math.round((this.canvasDimensions.HEIGHT - 25) / 3);
-            var textTargetWidth = dimensions.TEXT_WIDTH;
-            var textTargetHeight = dimensions.TEXT_HEIGHT;
+            var textTargetX = Math.round(
+                centerX -
+                    dimensions.TEXT_WIDTH / 2
+            );
+            var textTargetY = Math.round(
+                (this.canvasDimensions.HEIGHT -
+                    25) /
+                    3
+            );
+            var textTargetWidth =
+                dimensions.TEXT_WIDTH;
+            var textTargetHeight =
+                dimensions.TEXT_HEIGHT;
 
-            var restartSourceWidth = dimensions.RESTART_WIDTH;
-            var restartSourceHeight = dimensions.RESTART_HEIGHT;
-            var restartTargetX = centerX - dimensions.RESTART_WIDTH / 2;
-            var restartTargetY = this.canvasDimensions.HEIGHT / 2;
+            var restartSourceWidth =
+                dimensions.RESTART_WIDTH;
+            var restartSourceHeight =
+                dimensions.RESTART_HEIGHT;
+            var restartTargetX =
+                centerX -
+                dimensions.RESTART_WIDTH / 2;
+            var restartTargetY =
+                this.canvasDimensions.HEIGHT / 2;
 
             if (IS_HIDPI) {
                 textSourceY *= 2;
@@ -1102,8 +1476,14 @@
      *    collision boxes.
      * @return {Array<CollisionBox>}
      */
-    function checkForCollision(obstacle, tRex, opt_canvasCtx) {
-        var obstacleBoxXPos = Runner.defaultDimensions.WIDTH + obstacle.xPos;
+    function checkForCollision(
+        obstacle,
+        tRex,
+        opt_canvasCtx
+    ) {
+        var obstacleBoxXPos =
+            Runner.defaultDimensions.WIDTH +
+            obstacle.xPos;
 
         // Adjustments are made to the bounding box as there is a 1 pixel white
         // border around the t-rex and obstacles.
@@ -1117,37 +1497,70 @@
         var obstacleBox = new CollisionBox(
             obstacle.xPos + 1,
             obstacle.yPos + 1,
-            obstacle.typeConfig.width * obstacle.size - 2,
+            obstacle.typeConfig.width *
+                obstacle.size -
+                2,
             obstacle.typeConfig.height - 2
         );
 
         // Debug outer box
         if (opt_canvasCtx) {
-            drawCollisionBoxes(opt_canvasCtx, tRexBox, obstacleBox);
+            drawCollisionBoxes(
+                opt_canvasCtx,
+                tRexBox,
+                obstacleBox
+            );
         }
 
         // Simple outer bounds check.
         if (boxCompare(tRexBox, obstacleBox)) {
-            var collisionBoxes = obstacle.collisionBoxes;
+            var collisionBoxes =
+                obstacle.collisionBoxes;
             var tRexCollisionBoxes = tRex.ducking
                 ? Trex.collisionBoxes.DUCKING
                 : Trex.collisionBoxes.RUNNING;
 
             // Detailed axis aligned box check.
-            for (var t = 0; t < tRexCollisionBoxes.length; t++) {
-                for (var i = 0; i < collisionBoxes.length; i++) {
+            for (
+                var t = 0;
+                t < tRexCollisionBoxes.length;
+                t++
+            ) {
+                for (
+                    var i = 0;
+                    i < collisionBoxes.length;
+                    i++
+                ) {
                     // Adjust the box to actual positions.
-                    var adjTrexBox = createAdjustedCollisionBox(tRexCollisionBoxes[t], tRexBox);
-                    var adjObstacleBox = createAdjustedCollisionBox(collisionBoxes[i], obstacleBox);
-                    var crashed = boxCompare(adjTrexBox, adjObstacleBox);
+                    var adjTrexBox =
+                        createAdjustedCollisionBox(
+                            tRexCollisionBoxes[t],
+                            tRexBox
+                        );
+                    var adjObstacleBox =
+                        createAdjustedCollisionBox(
+                            collisionBoxes[i],
+                            obstacleBox
+                        );
+                    var crashed = boxCompare(
+                        adjTrexBox,
+                        adjObstacleBox
+                    );
 
                     // Draw boxes for debug.
                     if (opt_canvasCtx) {
-                        drawCollisionBoxes(opt_canvasCtx, adjTrexBox, adjObstacleBox);
+                        drawCollisionBoxes(
+                            opt_canvasCtx,
+                            adjTrexBox,
+                            adjObstacleBox
+                        );
                     }
 
                     if (crashed) {
-                        return [adjTrexBox, adjObstacleBox];
+                        return [
+                            adjTrexBox,
+                            adjObstacleBox,
+                        ];
                     }
                 }
             }
@@ -1161,20 +1574,42 @@
      * @param {!CollisionBox} adjustment Adjustment box.
      * @return {CollisionBox} The adjusted collision box object.
      */
-    function createAdjustedCollisionBox(box, adjustment) {
-        return new CollisionBox(box.x + adjustment.x, box.y + adjustment.y, box.width, box.height);
+    function createAdjustedCollisionBox(
+        box,
+        adjustment
+    ) {
+        return new CollisionBox(
+            box.x + adjustment.x,
+            box.y + adjustment.y,
+            box.width,
+            box.height
+        );
     }
 
     /**
      * Draw the collision boxes for debug.
      */
-    function drawCollisionBoxes(canvasCtx, tRexBox, obstacleBox) {
+    function drawCollisionBoxes(
+        canvasCtx,
+        tRexBox,
+        obstacleBox
+    ) {
         canvasCtx.save();
         canvasCtx.strokeStyle = "#f00";
-        canvasCtx.strokeRect(tRexBox.x, tRexBox.y, tRexBox.width, tRexBox.height);
+        canvasCtx.strokeRect(
+            tRexBox.x,
+            tRexBox.y,
+            tRexBox.width,
+            tRexBox.height
+        );
 
         canvasCtx.strokeStyle = "#0f0";
-        canvasCtx.strokeRect(obstacleBox.x, obstacleBox.y, obstacleBox.width, obstacleBox.height);
+        canvasCtx.strokeRect(
+            obstacleBox.x,
+            obstacleBox.y,
+            obstacleBox.width,
+            obstacleBox.height
+        );
         canvasCtx.restore();
     }
 
@@ -1194,10 +1629,16 @@
 
         // Axis-Aligned Bounding Box method.
         if (
-            tRexBox.x < obstacleBoxX + obstacleBox.width &&
-            tRexBox.x + tRexBox.width > obstacleBoxX &&
-            tRexBox.y < obstacleBox.y + obstacleBox.height &&
-            tRexBox.height + tRexBox.y > obstacleBox.y
+            tRexBox.x <
+                obstacleBoxX +
+                    obstacleBox.width &&
+            tRexBox.x + tRexBox.width >
+                obstacleBoxX &&
+            tRexBox.y <
+                obstacleBox.y +
+                    obstacleBox.height &&
+            tRexBox.height + tRexBox.y >
+                obstacleBox.y
         ) {
             crashed = true;
         }
@@ -1246,10 +1687,14 @@
         this.spritePos = spriteImgPos;
         this.typeConfig = type;
         this.gapCoefficient = gapCoefficient;
-        this.size = getRandomNum(1, Obstacle.MAX_OBSTACLE_LENGTH);
+        this.size = getRandomNum(
+            1,
+            Obstacle.MAX_OBSTACLE_LENGTH
+        );
         this.dimensions = dimensions;
         this.remove = false;
-        this.xPos = dimensions.WIDTH + (opt_xOffset || 0);
+        this.xPos =
+            dimensions.WIDTH + (opt_xOffset || 0);
         this.yPos = 0;
         this.width = 0;
         this.collisionBoxes = [];
@@ -1283,18 +1728,39 @@
                 this.cloneCollisionBoxes();
 
                 // Only allow sizing if we're at the right speed.
-                if (this.size > 1 && this.typeConfig.multipleSpeed > speed) {
+                if (
+                    this.size > 1 &&
+                    this.typeConfig
+                        .multipleSpeed > speed
+                ) {
                     this.size = 1;
                 }
 
-                this.width = this.typeConfig.width * this.size;
+                this.width =
+                    this.typeConfig.width *
+                    this.size;
 
                 // Check if obstacle can be positioned at various heights.
-                if (Array.isArray(this.typeConfig.yPos)) {
-                    var yPosConfig = IS_MOBILE ? this.typeConfig.yPosMobile : this.typeConfig.yPos;
-                    this.yPos = yPosConfig[getRandomNum(0, yPosConfig.length - 1)];
+                if (
+                    Array.isArray(
+                        this.typeConfig.yPos
+                    )
+                ) {
+                    var yPosConfig = IS_MOBILE
+                        ? this.typeConfig
+                              .yPosMobile
+                        : this.typeConfig.yPos;
+                    this.yPos =
+                        yPosConfig[
+                            getRandomNum(
+                                0,
+                                yPosConfig.length -
+                                    1
+                            )
+                        ];
                 } else {
-                    this.yPos = this.typeConfig.yPos;
+                    this.yPos =
+                        this.typeConfig.yPos;
                 }
 
                 this.draw();
@@ -1309,19 +1775,31 @@
                 //
                 if (this.size > 1) {
                     this.collisionBoxes[1].width =
-                        this.width - this.collisionBoxes[0].width - this.collisionBoxes[2].width;
-                    this.collisionBoxes[2].x = this.width - this.collisionBoxes[2].width;
+                        this.width -
+                        this.collisionBoxes[0]
+                            .width -
+                        this.collisionBoxes[2]
+                            .width;
+                    this.collisionBoxes[2].x =
+                        this.width -
+                        this.collisionBoxes[2]
+                            .width;
                 }
 
                 // For obstacles that go at a different speed from the horizon.
                 if (this.typeConfig.speedOffset) {
                     this.speedOffset =
                         Math.random() > 0.5
-                            ? this.typeConfig.speedOffset
-                            : -this.typeConfig.speedOffset;
+                            ? this.typeConfig
+                                  .speedOffset
+                            : -this.typeConfig
+                                  .speedOffset;
                 }
 
-                this.gap = this.getGap(this.gapCoefficient, speed);
+                this.gap = this.getGap(
+                    this.gapCoefficient,
+                    speed
+                );
             },
 
             /**
@@ -1329,20 +1807,29 @@
              * The cactuses
              */
             draw: function () {
-                var sourceWidth = this.typeConfig.width;
-                var sourceHeight = this.typeConfig.height;
+                var sourceWidth =
+                    this.typeConfig.width;
+                var sourceHeight =
+                    this.typeConfig.height;
 
                 if (IS_HIDPI) {
                     sourceWidth = sourceWidth * 2;
-                    sourceHeight = sourceHeight * 2;
+                    sourceHeight =
+                        sourceHeight * 2;
                 }
 
                 // X position in sprite.
-                var sourceX = sourceWidth * this.size * (0.5 * (this.size - 1)) + this.spritePos.x;
+                var sourceX =
+                    sourceWidth *
+                        this.size *
+                        (0.5 * (this.size - 1)) +
+                    this.spritePos.x;
 
                 // Animation frames.
                 if (this.currentFrame > 0) {
-                    sourceX += sourceWidth * this.currentFrame;
+                    sourceX +=
+                        sourceWidth *
+                        this.currentFrame;
                 }
 
                 this.canvasCtx.drawImage(
@@ -1353,7 +1840,8 @@
                     sourceHeight,
                     this.xPos,
                     this.yPos,
-                    this.typeConfig.width * this.size,
+                    this.typeConfig.width *
+                        this.size,
                     this.typeConfig.height
                 );
             },
@@ -1365,19 +1853,37 @@
              */
             update: function (deltaTime, speed) {
                 if (!this.remove) {
-                    if (this.typeConfig.speedOffset) {
+                    if (
+                        this.typeConfig
+                            .speedOffset
+                    ) {
                         speed += this.speedOffset;
                     }
-                    this.xPos -= Math.floor(((speed * FPS) / 1000) * deltaTime);
+                    this.xPos -= Math.floor(
+                        ((speed * FPS) / 1000) *
+                            deltaTime
+                    );
 
                     // Update frame
-                    if (this.typeConfig.numFrames) {
+                    if (
+                        this.typeConfig.numFrames
+                    ) {
                         this.timer += deltaTime;
-                        if (this.timer >= this.typeConfig.frameRate) {
+                        if (
+                            this.timer >=
+                            this.typeConfig
+                                .frameRate
+                        ) {
                             this.currentFrame =
-                                this.currentFrame == this.typeConfig.numFrames - 1
+                                this
+                                    .currentFrame ==
+                                this.typeConfig
+                                    .numFrames -
+                                    1
                                     ? 0
-                                    : this.currentFrame + 1;
+                                    : this
+                                          .currentFrame +
+                                      1;
                             this.timer = 0;
                         }
                     }
@@ -1396,12 +1902,23 @@
              * @param {number} speed
              * @return {number} The gap size.
              */
-            getGap: function (gapCoefficient, speed) {
+            getGap: function (
+                gapCoefficient,
+                speed
+            ) {
                 var minGap = Math.round(
-                    this.width * speed + this.typeConfig.minGap * gapCoefficient
+                    this.width * speed +
+                        this.typeConfig.minGap *
+                            gapCoefficient
                 );
-                var maxGap = Math.round(minGap * Obstacle.MAX_GAP_COEFFICIENT);
-                return getRandomNum(minGap, maxGap);
+                var maxGap = Math.round(
+                    minGap *
+                        Obstacle.MAX_GAP_COEFFICIENT
+                );
+                return getRandomNum(
+                    minGap,
+                    maxGap
+                );
             },
 
             /**
@@ -1417,15 +1934,25 @@
              * obstacle type and size.
              */
             cloneCollisionBoxes: function () {
-                var collisionBoxes = this.typeConfig.collisionBoxes;
+                var collisionBoxes =
+                    this.typeConfig
+                        .collisionBoxes;
 
-                for (var i = collisionBoxes.length - 1; i >= 0; i--) {
-                    this.collisionBoxes[i] = new CollisionBox(
-                        collisionBoxes[i].x,
-                        collisionBoxes[i].y,
-                        collisionBoxes[i].width,
-                        collisionBoxes[i].height
-                    );
+                for (
+                    var i =
+                        collisionBoxes.length - 1;
+                    i >= 0;
+                    i--
+                ) {
+                    this.collisionBoxes[i] =
+                        new CollisionBox(
+                            collisionBoxes[i].x,
+                            collisionBoxes[i].y,
+                            collisionBoxes[i]
+                                .width,
+                            collisionBoxes[i]
+                                .height
+                        );
                 }
             },
         }));
@@ -1550,7 +2077,9 @@
      * @type {Array<CollisionBox>}
      */
     Trex.collisionBoxes = {
-        DUCKING: [new CollisionBox(1, 18, 55, 25)],
+        DUCKING: [
+            new CollisionBox(1, 18, 55, 25),
+        ],
         RUNNING: [
             new CollisionBox(22, 0, 17, 16),
             new CollisionBox(1, 18, 30, 9),
@@ -1613,9 +2142,13 @@
          */
         init: function () {
             this.groundYPos =
-                Runner.defaultDimensions.HEIGHT - this.config.HEIGHT - Runner.config.BOTTOM_PAD;
+                Runner.defaultDimensions.HEIGHT -
+                this.config.HEIGHT -
+                Runner.config.BOTTOM_PAD;
             this.yPos = this.groundYPos;
-            this.minJumpHeight = this.groundYPos - this.config.MIN_JUMP_HEIGHT;
+            this.minJumpHeight =
+                this.groundYPos -
+                this.config.MIN_JUMP_HEIGHT;
 
             this.draw(0, 0);
             this.update(0, Trex.status.WAITING);
@@ -1626,8 +2159,10 @@
          * The approriate drop velocity is also set.
          */
         setJumpVelocity: function (setting) {
-            this.config.INIITAL_JUMP_VELOCITY = -setting;
-            this.config.DROP_VELOCITY = -setting / 2;
+            this.config.INIITAL_JUMP_VELOCITY =
+                -setting;
+            this.config.DROP_VELOCITY =
+                -setting / 2;
         },
 
         /**
@@ -1642,39 +2177,69 @@
             if (opt_status) {
                 this.status = opt_status;
                 this.currentFrame = 0;
-                this.msPerFrame = Trex.animFrames[opt_status].msPerFrame;
-                this.currentAnimFrames = Trex.animFrames[opt_status].frames;
+                this.msPerFrame =
+                    Trex.animFrames[
+                        opt_status
+                    ].msPerFrame;
+                this.currentAnimFrames =
+                    Trex.animFrames[
+                        opt_status
+                    ].frames;
 
-                if (opt_status == Trex.status.WAITING) {
-                    this.animStartTime = getTimeStamp();
+                if (
+                    opt_status ==
+                    Trex.status.WAITING
+                ) {
+                    this.animStartTime =
+                        getTimeStamp();
                     this.setBlinkDelay();
                 }
             }
 
             // Game intro animation, T-rex moves in from the left.
-            if (this.playingIntro && this.xPos < this.config.START_X_POS) {
+            if (
+                this.playingIntro &&
+                this.xPos <
+                    this.config.START_X_POS
+            ) {
                 this.xPos += Math.round(
-                    (this.config.START_X_POS / this.config.INTRO_DURATION) * deltaTime
+                    (this.config.START_X_POS /
+                        this.config
+                            .INTRO_DURATION) *
+                        deltaTime
                 );
             }
 
-            if (this.status == Trex.status.WAITING) {
+            if (
+                this.status == Trex.status.WAITING
+            ) {
                 this.blink(getTimeStamp());
             } else {
-                this.draw(this.currentAnimFrames[this.currentFrame], 0);
+                this.draw(
+                    this.currentAnimFrames[
+                        this.currentFrame
+                    ],
+                    0
+                );
             }
 
             // Update the frame position.
             if (this.timer >= this.msPerFrame) {
                 this.currentFrame =
-                    this.currentFrame == this.currentAnimFrames.length - 1
+                    this.currentFrame ==
+                    this.currentAnimFrames
+                        .length -
+                        1
                         ? 0
                         : this.currentFrame + 1;
                 this.timer = 0;
             }
 
             // Speed drop becomes duck if the down key is still being pressed.
-            if (this.speedDrop && this.yPos == this.groundYPos) {
+            if (
+                this.speedDrop &&
+                this.yPos == this.groundYPos
+            ) {
                 this.speedDrop = false;
                 this.setDuck(true);
             }
@@ -1689,7 +2254,8 @@
             var sourceX = x;
             var sourceY = y;
             var sourceWidth =
-                this.ducking && this.status != Trex.status.CRASHED
+                this.ducking &&
+                this.status != Trex.status.CRASHED
                     ? this.config.WIDTH_DUCK
                     : this.config.WIDTH;
             var sourceHeight = this.config.HEIGHT;
@@ -1706,7 +2272,10 @@
             sourceY += this.spritePos.y;
 
             // Ducking.
-            if (this.ducking && this.status != Trex.status.CRASHED) {
+            if (
+                this.ducking &&
+                this.status != Trex.status.CRASHED
+            ) {
                 this.canvasCtx.drawImage(
                     Runner.imageSprite,
                     sourceX,
@@ -1720,7 +2289,11 @@
                 );
             } else {
                 // Crashed whilst ducking. Trex is standing up so needs adjustment.
-                if (this.ducking && this.status == Trex.status.CRASHED) {
+                if (
+                    this.ducking &&
+                    this.status ==
+                        Trex.status.CRASHED
+                ) {
                     this.xPos++;
                 }
                 // Standing / running
@@ -1742,7 +2315,9 @@
          * Sets a random time for the blink to happen.
          */
         setBlinkDelay: function () {
-            this.blinkDelay = Math.ceil(Math.random() * Trex.BLINK_TIMING);
+            this.blinkDelay = Math.ceil(
+                Math.random() * Trex.BLINK_TIMING
+            );
         },
 
         /**
@@ -1750,10 +2325,16 @@
          * @param {number} time Current time in milliseconds.
          */
         blink: function (time) {
-            var deltaTime = time - this.animStartTime;
+            var deltaTime =
+                time - this.animStartTime;
 
             if (deltaTime >= this.blinkDelay) {
-                this.draw(this.currentAnimFrames[this.currentFrame], 0);
+                this.draw(
+                    this.currentAnimFrames[
+                        this.currentFrame
+                    ],
+                    0
+                );
 
                 if (this.currentFrame == 1) {
                     // Set new random delay to blink.
@@ -1771,9 +2352,15 @@
          */
         startJump: function (speed) {
             if (!this.jumping) {
-                this.update(0, Trex.status.JUMPING);
+                this.update(
+                    0,
+                    Trex.status.JUMPING
+                );
                 // Tweak the jump velocity based on the speed.
-                this.jumpVelocity = this.config.INIITAL_JUMP_VELOCITY - speed / 10;
+                this.jumpVelocity =
+                    this.config
+                        .INIITAL_JUMP_VELOCITY -
+                    speed / 10;
                 this.jumping = true;
                 this.reachedMinHeight = false;
                 this.speedDrop = false;
@@ -1784,8 +2371,13 @@
          * Jump is complete, falling down.
          */
         endJump: function () {
-            if (this.reachedMinHeight && this.jumpVelocity < this.config.DROP_VELOCITY) {
-                this.jumpVelocity = this.config.DROP_VELOCITY;
+            if (
+                this.reachedMinHeight &&
+                this.jumpVelocity <
+                    this.config.DROP_VELOCITY
+            ) {
+                this.jumpVelocity =
+                    this.config.DROP_VELOCITY;
             }
         },
 
@@ -1795,27 +2387,45 @@
          * @param {number} speed
          */
         updateJump: function (deltaTime, speed) {
-            var msPerFrame = Trex.animFrames[this.status].msPerFrame;
-            var framesElapsed = deltaTime / msPerFrame;
+            var msPerFrame =
+                Trex.animFrames[this.status]
+                    .msPerFrame;
+            var framesElapsed =
+                deltaTime / msPerFrame;
 
             // Speed drop makes Trex fall faster.
             if (this.speedDrop) {
                 this.yPos += Math.round(
-                    this.jumpVelocity * this.config.SPEED_DROP_COEFFICIENT * framesElapsed
+                    this.jumpVelocity *
+                        this.config
+                            .SPEED_DROP_COEFFICIENT *
+                        framesElapsed
                 );
             } else {
-                this.yPos += Math.round(this.jumpVelocity * framesElapsed);
+                this.yPos += Math.round(
+                    this.jumpVelocity *
+                        framesElapsed
+                );
             }
 
-            this.jumpVelocity += this.config.GRAVITY * framesElapsed;
+            this.jumpVelocity +=
+                this.config.GRAVITY *
+                framesElapsed;
 
             // Minimum height has been reached.
-            if (this.yPos < this.minJumpHeight || this.speedDrop) {
+            if (
+                this.yPos < this.minJumpHeight ||
+                this.speedDrop
+            ) {
                 this.reachedMinHeight = true;
             }
 
             // Reached max height
-            if (this.yPos < this.config.MAX_JUMP_HEIGHT || this.speedDrop) {
+            if (
+                this.yPos <
+                    this.config.MAX_JUMP_HEIGHT ||
+                this.speedDrop
+            ) {
                 this.endJump();
             }
 
@@ -1840,11 +2450,22 @@
          * @param {boolean} isDucking.
          */
         setDuck: function (isDucking) {
-            if (isDucking && this.status != Trex.status.DUCKING) {
-                this.update(0, Trex.status.DUCKING);
+            if (
+                isDucking &&
+                this.status != Trex.status.DUCKING
+            ) {
+                this.update(
+                    0,
+                    Trex.status.DUCKING
+                );
                 this.ducking = true;
-            } else if (this.status == Trex.status.DUCKING) {
-                this.update(0, Trex.status.RUNNING);
+            } else if (
+                this.status == Trex.status.DUCKING
+            ) {
+                this.update(
+                    0,
+                    Trex.status.RUNNING
+                );
                 this.ducking = false;
             }
         },
@@ -1873,7 +2494,11 @@
      * @param {number} canvasWidth
      * @constructor
      */
-    function DistanceMeter(canvas, spritePos, canvasWidth) {
+    function DistanceMeter(
+        canvas,
+        spritePos,
+        canvasWidth
+    ) {
         this.canvas = canvas;
         this.canvasCtx = canvas.getContext("2d");
         this.image = Runner.imageSprite;
@@ -1894,7 +2519,8 @@
         this.invertTrigger = false;
 
         this.config = DistanceMeter.config;
-        this.maxScoreUnits = this.config.MAX_DISTANCE_UNITS;
+        this.maxScoreUnits =
+            this.config.MAX_DISTANCE_UNITS;
         this.init(canvasWidth);
     }
 
@@ -1912,7 +2538,9 @@
      * X position is always 0.
      * @type {Array<number>}
      */
-    DistanceMeter.yPos = [0, 13, 27, 40, 53, 67, 80, 93, 107, 120];
+    DistanceMeter.yPos = [
+        0, 13, 27, 40, 53, 67, 80, 93, 107, 120,
+    ];
 
     /**
      * Distance meter config.
@@ -1945,13 +2573,19 @@
 
             this.calcXPos(width);
             this.maxScore = this.maxScoreUnits;
-            for (var i = 0; i < this.maxScoreUnits; i++) {
+            for (
+                var i = 0;
+                i < this.maxScoreUnits;
+                i++
+            ) {
                 this.draw(i, 0);
                 this.defaultString += "0";
                 maxDistanceStr += "9";
             }
 
-            this.maxScore = parseInt(maxDistanceStr);
+            this.maxScore = parseInt(
+                maxDistanceStr
+            );
         },
 
         /**
@@ -1959,7 +2593,11 @@
          * @param {number} canvasWidth
          */
         calcXPos: function (canvasWidth) {
-            this.x = canvasWidth - DistanceMeter.dimensions.DEST_WIDTH * (this.maxScoreUnits + 1);
+            this.x =
+                canvasWidth -
+                DistanceMeter.dimensions
+                    .DEST_WIDTH *
+                    (this.maxScoreUnits + 1);
         },
 
         /**
@@ -1968,16 +2606,29 @@
          * @param {number} value Digit value 0-9.
          * @param {boolean} opt_highScore Whether drawing the high score.
          */
-        draw: function (digitPos, value, opt_highScore) {
-            var sourceWidth = DistanceMeter.dimensions.WIDTH;
-            var sourceHeight = DistanceMeter.dimensions.HEIGHT;
-            var sourceX = DistanceMeter.dimensions.WIDTH * value;
+        draw: function (
+            digitPos,
+            value,
+            opt_highScore
+        ) {
+            var sourceWidth =
+                DistanceMeter.dimensions.WIDTH;
+            var sourceHeight =
+                DistanceMeter.dimensions.HEIGHT;
+            var sourceX =
+                DistanceMeter.dimensions.WIDTH *
+                value;
             var sourceY = 0;
 
-            var targetX = digitPos * DistanceMeter.dimensions.DEST_WIDTH;
+            var targetX =
+                digitPos *
+                DistanceMeter.dimensions
+                    .DEST_WIDTH;
             var targetY = this.y;
-            var targetWidth = DistanceMeter.dimensions.WIDTH;
-            var targetHeight = DistanceMeter.dimensions.HEIGHT;
+            var targetWidth =
+                DistanceMeter.dimensions.WIDTH;
+            var targetHeight =
+                DistanceMeter.dimensions.HEIGHT;
 
             // For high DPI we 2x source values.
             if (IS_HIDPI) {
@@ -1993,10 +2644,21 @@
 
             if (opt_highScore) {
                 // Left of the current score.
-                var highScoreX = this.x - this.maxScoreUnits * 2 * DistanceMeter.dimensions.WIDTH;
-                this.canvasCtx.translate(highScoreX, this.y);
+                var highScoreX =
+                    this.x -
+                    this.maxScoreUnits *
+                        2 *
+                        DistanceMeter.dimensions
+                            .WIDTH;
+                this.canvasCtx.translate(
+                    highScoreX,
+                    this.y
+                );
             } else {
-                this.canvasCtx.translate(this.x, this.y);
+                this.canvasCtx.translate(
+                    this.x,
+                    this.y
+                );
             }
 
             this.canvasCtx.drawImage(
@@ -2020,7 +2682,12 @@
          * @return {number} The 'real' distance ran.
          */
         getActualDistance: function (distance) {
-            return distance ? Math.round(distance * this.config.COEFFICIENT) : 0;
+            return distance
+                ? Math.round(
+                      distance *
+                          this.config.COEFFICIENT
+                  )
+                : 0;
         },
 
         /**
@@ -2034,21 +2701,33 @@
             var playSound = false;
 
             if (!this.acheivement) {
-                distance = this.getActualDistance(distance);
+                distance =
+                    this.getActualDistance(
+                        distance
+                    );
                 // Score has gone beyond the initial digit count.
                 if (
                     distance > this.maxScore &&
-                    this.maxScoreUnits == this.config.MAX_DISTANCE_UNITS
+                    this.maxScoreUnits ==
+                        this.config
+                            .MAX_DISTANCE_UNITS
                 ) {
                     this.maxScoreUnits++;
-                    this.maxScore = parseInt(this.maxScore + "9");
+                    this.maxScore = parseInt(
+                        this.maxScore + "9"
+                    );
                 } else {
                     this.distance = 0;
                 }
 
                 if (distance > 0) {
                     // Acheivement unlocked
-                    if (distance % this.config.ACHIEVEMENT_DISTANCE == 0) {
+                    if (
+                        distance %
+                            this.config
+                                .ACHIEVEMENT_DISTANCE ==
+                        0
+                    ) {
                         // Flash score and play sound.
                         this.acheivement = true;
                         this.flashTimer = 0;
@@ -2056,19 +2735,37 @@
                     }
 
                     // Create a string representation of the distance with leading 0.
-                    var distanceStr = (this.defaultString + distance).substr(-this.maxScoreUnits);
-                    this.digits = distanceStr.split("");
+                    var distanceStr = (
+                        this.defaultString +
+                        distance
+                    ).substr(-this.maxScoreUnits);
+                    this.digits =
+                        distanceStr.split("");
                 } else {
-                    this.digits = this.defaultString.split("");
+                    this.digits =
+                        this.defaultString.split(
+                            ""
+                        );
                 }
             } else {
                 // Control flashing of the score on reaching acheivement.
-                if (this.flashIterations <= this.config.FLASH_ITERATIONS) {
+                if (
+                    this.flashIterations <=
+                    this.config.FLASH_ITERATIONS
+                ) {
                     this.flashTimer += deltaTime;
 
-                    if (this.flashTimer < this.config.FLASH_DURATION) {
+                    if (
+                        this.flashTimer <
+                        this.config.FLASH_DURATION
+                    ) {
                         paint = false;
-                    } else if (this.flashTimer > this.config.FLASH_DURATION * 2) {
+                    } else if (
+                        this.flashTimer >
+                        this.config
+                            .FLASH_DURATION *
+                            2
+                    ) {
                         this.flashTimer = 0;
                         this.flashIterations++;
                     }
@@ -2081,8 +2778,16 @@
 
             // Draw the digits if not flashing.
             if (paint) {
-                for (var i = this.digits.length - 1; i >= 0; i--) {
-                    this.draw(i, parseInt(this.digits[i]));
+                for (
+                    var i =
+                        this.digits.length - 1;
+                    i >= 0;
+                    i--
+                ) {
+                    this.draw(
+                        i,
+                        parseInt(this.digits[i])
+                    );
                 }
             }
 
@@ -2096,8 +2801,19 @@
         drawHighScore: function () {
             this.canvasCtx.save();
             this.canvasCtx.globalAlpha = 0.8;
-            for (var i = this.highScore.length - 1; i >= 0; i--) {
-                this.draw(i, parseInt(this.highScore[i], 10), true);
+            for (
+                var i = this.highScore.length - 1;
+                i >= 0;
+                i--
+            ) {
+                this.draw(
+                    i,
+                    parseInt(
+                        this.highScore[i],
+                        10
+                    ),
+                    true
+                );
             }
             this.canvasCtx.restore();
         },
@@ -2108,10 +2824,17 @@
          * @param {number} distance Distance ran in pixels.
          */
         setHighScore: function (distance) {
-            distance = this.getActualDistance(distance);
-            var highScoreStr = (this.defaultString + distance).substr(-this.maxScoreUnits);
+            distance =
+                this.getActualDistance(distance);
+            var highScoreStr = (
+                this.defaultString + distance
+            ).substr(-this.maxScoreUnits);
 
-            this.highScore = ["10", "11", ""].concat(highScoreStr.split(""));
+            this.highScore = [
+                "10",
+                "11",
+                "",
+            ].concat(highScoreStr.split(""));
         },
 
         /**
@@ -2132,15 +2855,23 @@
      * @param {Object} spritePos Position of image in sprite.
      * @param {number} containerWidth
      */
-    function Cloud(canvas, spritePos, containerWidth) {
+    function Cloud(
+        canvas,
+        spritePos,
+        containerWidth
+    ) {
         this.canvas = canvas;
-        this.canvasCtx = this.canvas.getContext("2d");
+        this.canvasCtx =
+            this.canvas.getContext("2d");
         this.spritePos = spritePos;
         this.containerWidth = containerWidth;
         this.xPos = containerWidth;
         this.yPos = 0;
         this.remove = false;
-        this.cloudGap = getRandomNum(Cloud.config.MIN_CLOUD_GAP, Cloud.config.MAX_CLOUD_GAP);
+        this.cloudGap = getRandomNum(
+            Cloud.config.MIN_CLOUD_GAP,
+            Cloud.config.MAX_CLOUD_GAP
+        );
 
         this.init();
     }
@@ -2163,7 +2894,10 @@
          * Initialise the cloud. Sets the Cloud height.
          */
         init: function () {
-            this.yPos = getRandomNum(Cloud.config.MAX_SKY_LEVEL, Cloud.config.MIN_SKY_LEVEL);
+            this.yPos = getRandomNum(
+                Cloud.config.MAX_SKY_LEVEL,
+                Cloud.config.MIN_SKY_LEVEL
+            );
             this.draw();
         },
 
@@ -2173,7 +2907,8 @@
         draw: function () {
             this.canvasCtx.save();
             var sourceWidth = Cloud.config.WIDTH;
-            var sourceHeight = Cloud.config.HEIGHT;
+            var sourceHeight =
+                Cloud.config.HEIGHT;
 
             if (IS_HIDPI) {
                 sourceWidth = sourceWidth * 2;
@@ -2216,7 +2951,9 @@
          * @return {boolean}
          */
         isVisible: function () {
-            return this.xPos + Cloud.config.WIDTH > 0;
+            return (
+                this.xPos + Cloud.config.WIDTH > 0
+            );
         },
     };
 
@@ -2225,7 +2962,11 @@
     /**
      * Nightmode shows a moon and stars on the horizon.
      */
-    function NightMode(canvas, spritePos, containerWidth) {
+    function NightMode(
+        canvas,
+        spritePos,
+        containerWidth
+    ) {
         this.spritePos = spritePos;
         this.canvas = canvas;
         this.canvasCtx = canvas.getContext("2d");
@@ -2253,7 +2994,9 @@
         WIDTH: 20,
     };
 
-    NightMode.phases = [140, 120, 100, 60, 40, 20, 0];
+    NightMode.phases = [
+        140, 120, 100, 60, 40, 20, 0,
+    ];
 
     NightMode.prototype = {
         /**
@@ -2266,29 +3009,49 @@
             if (activated && this.opacity == 0) {
                 this.currentPhase++;
 
-                if (this.currentPhase >= NightMode.phases.length) {
+                if (
+                    this.currentPhase >=
+                    NightMode.phases.length
+                ) {
                     this.currentPhase = 0;
                 }
             }
 
             // Fade in / out.
-            if (activated && (this.opacity < 1 || this.opacity == 0)) {
-                this.opacity += NightMode.config.FADE_SPEED;
+            if (
+                activated &&
+                (this.opacity < 1 ||
+                    this.opacity == 0)
+            ) {
+                this.opacity +=
+                    NightMode.config.FADE_SPEED;
             } else if (this.opacity > 0) {
-                this.opacity -= NightMode.config.FADE_SPEED;
+                this.opacity -=
+                    NightMode.config.FADE_SPEED;
             }
 
             // Set moon positioning.
             if (this.opacity > 0) {
-                this.xPos = this.updateXPos(this.xPos, NightMode.config.MOON_SPEED);
+                this.xPos = this.updateXPos(
+                    this.xPos,
+                    NightMode.config.MOON_SPEED
+                );
 
                 // Update stars.
                 if (this.drawStars) {
-                    for (var i = 0; i < NightMode.config.NUM_STARS; i++) {
-                        this.stars[i].x = this.updateXPos(
-                            this.stars[i].x,
-                            NightMode.config.STAR_SPEED
-                        );
+                    for (
+                        var i = 0;
+                        i <
+                        NightMode.config
+                            .NUM_STARS;
+                        i++
+                    ) {
+                        this.stars[i].x =
+                            this.updateXPos(
+                                this.stars[i].x,
+                                NightMode.config
+                                    .STAR_SPEED
+                            );
                     }
                 }
                 this.draw();
@@ -2300,7 +3063,10 @@
         },
 
         updateXPos: function (currentPos, speed) {
-            if (currentPos < -NightMode.config.WIDTH) {
+            if (
+                currentPos <
+                -NightMode.config.WIDTH
+            ) {
                 currentPos = this.containerWidth;
             } else {
                 currentPos -= speed;
@@ -2310,36 +3076,62 @@
 
         draw: function () {
             var moonSourceWidth =
-                this.currentPhase == 3 ? NightMode.config.WIDTH * 2 : NightMode.config.WIDTH;
-            var moonSourceHeight = NightMode.config.HEIGHT;
-            var moonSourceX = this.spritePos.x + NightMode.phases[this.currentPhase];
+                this.currentPhase == 3
+                    ? NightMode.config.WIDTH * 2
+                    : NightMode.config.WIDTH;
+            var moonSourceHeight =
+                NightMode.config.HEIGHT;
+            var moonSourceX =
+                this.spritePos.x +
+                NightMode.phases[
+                    this.currentPhase
+                ];
             var moonOutputWidth = moonSourceWidth;
-            var starSize = NightMode.config.STAR_SIZE;
-            var starSourceX = Runner.spriteDefinition.LDPI.STAR.x;
+            var starSize =
+                NightMode.config.STAR_SIZE;
+            var starSourceX =
+                Runner.spriteDefinition.LDPI.STAR
+                    .x;
 
             if (IS_HIDPI) {
                 moonSourceWidth *= 2;
                 moonSourceHeight *= 2;
-                moonSourceX = this.spritePos.x + NightMode.phases[this.currentPhase] * 2;
+                moonSourceX =
+                    this.spritePos.x +
+                    NightMode.phases[
+                        this.currentPhase
+                    ] *
+                        2;
                 starSize *= 2;
-                starSourceX = Runner.spriteDefinition.HDPI.STAR.x;
+                starSourceX =
+                    Runner.spriteDefinition.HDPI
+                        .STAR.x;
             }
 
             this.canvasCtx.save();
-            this.canvasCtx.globalAlpha = this.opacity;
+            this.canvasCtx.globalAlpha =
+                this.opacity;
 
             // Stars.
             if (this.drawStars) {
-                for (var i = 0; i < NightMode.config.NUM_STARS; i++) {
+                for (
+                    var i = 0;
+                    i <
+                    NightMode.config.NUM_STARS;
+                    i++
+                ) {
                     this.canvasCtx.drawImage(
                         Runner.imageSprite,
                         starSourceX,
                         this.stars[i].sourceY,
                         starSize,
                         starSize,
-                        Math.round(this.stars[i].x),
+                        Math.round(
+                            this.stars[i].x
+                        ),
                         this.stars[i].y,
-                        NightMode.config.STAR_SIZE,
+                        NightMode.config
+                            .STAR_SIZE,
                         NightMode.config.STAR_SIZE
                     );
                 }
@@ -2364,19 +3156,41 @@
 
         // Do star placement.
         placeStars: function () {
-            var segmentSize = Math.round(this.containerWidth / NightMode.config.NUM_STARS);
+            var segmentSize = Math.round(
+                this.containerWidth /
+                    NightMode.config.NUM_STARS
+            );
 
-            for (var i = 0; i < NightMode.config.NUM_STARS; i++) {
+            for (
+                var i = 0;
+                i < NightMode.config.NUM_STARS;
+                i++
+            ) {
                 this.stars[i] = {};
-                this.stars[i].x = getRandomNum(segmentSize * i, segmentSize * (i + 1));
-                this.stars[i].y = getRandomNum(0, NightMode.config.STAR_MAX_Y);
+                this.stars[i].x = getRandomNum(
+                    segmentSize * i,
+                    segmentSize * (i + 1)
+                );
+                this.stars[i].y = getRandomNum(
+                    0,
+                    NightMode.config.STAR_MAX_Y
+                );
 
                 if (IS_HIDPI) {
                     this.stars[i].sourceY =
-                        Runner.spriteDefinition.HDPI.STAR.y + NightMode.config.STAR_SIZE * 2 * i;
+                        Runner.spriteDefinition
+                            .HDPI.STAR.y +
+                        NightMode.config
+                            .STAR_SIZE *
+                            2 *
+                            i;
                 } else {
                     this.stars[i].sourceY =
-                        Runner.spriteDefinition.LDPI.STAR.y + NightMode.config.STAR_SIZE * i;
+                        Runner.spriteDefinition
+                            .LDPI.STAR.y +
+                        NightMode.config
+                            .STAR_SIZE *
+                            i;
                 }
             }
         },
@@ -2403,7 +3217,11 @@
         this.canvasCtx = canvas.getContext("2d");
         this.sourceDimensions = {};
         this.dimensions = HorizonLine.dimensions;
-        this.sourceXPos = [this.spritePos.x, this.spritePos.x + this.dimensions.WIDTH];
+        this.sourceXPos = [
+            this.spritePos.x,
+            this.spritePos.x +
+                this.dimensions.WIDTH,
+        ];
         this.xPos = [];
         this.yPos = 0;
         this.bumpThreshold = 0.5;
@@ -2430,23 +3248,44 @@
             for (var dimension in HorizonLine.dimensions) {
                 if (IS_HIDPI) {
                     if (dimension != "YPOS") {
-                        this.sourceDimensions[dimension] = HorizonLine.dimensions[dimension] * 2;
+                        this.sourceDimensions[
+                            dimension
+                        ] =
+                            HorizonLine
+                                .dimensions[
+                                dimension
+                            ] * 2;
                     }
                 } else {
-                    this.sourceDimensions[dimension] = HorizonLine.dimensions[dimension];
+                    this.sourceDimensions[
+                        dimension
+                    ] =
+                        HorizonLine.dimensions[
+                            dimension
+                        ];
                 }
-                this.dimensions[dimension] = HorizonLine.dimensions[dimension];
+                this.dimensions[dimension] =
+                    HorizonLine.dimensions[
+                        dimension
+                    ];
             }
 
-            this.xPos = [0, HorizonLine.dimensions.WIDTH];
-            this.yPos = HorizonLine.dimensions.YPOS;
+            this.xPos = [
+                0,
+                HorizonLine.dimensions.WIDTH,
+            ];
+            this.yPos =
+                HorizonLine.dimensions.YPOS;
         },
 
         /**
          * Return the crop x position of a type.
          */
         getRandomType: function () {
-            return Math.random() > this.bumpThreshold ? this.dimensions.WIDTH : 0;
+            return Math.random() >
+                this.bumpThreshold
+                ? this.dimensions.WIDTH
+                : 0;
         },
 
         /**
@@ -2488,12 +3327,22 @@
             var line2 = pos == 0 ? 1 : 0;
 
             this.xPos[line1] -= increment;
-            this.xPos[line2] = this.xPos[line1] + this.dimensions.WIDTH;
+            this.xPos[line2] =
+                this.xPos[line1] +
+                this.dimensions.WIDTH;
 
-            if (this.xPos[line1] <= -this.dimensions.WIDTH) {
-                this.xPos[line1] += this.dimensions.WIDTH * 2;
-                this.xPos[line2] = this.xPos[line1] - this.dimensions.WIDTH;
-                this.sourceXPos[line1] = this.getRandomType() + this.spritePos.x;
+            if (
+                this.xPos[line1] <=
+                -this.dimensions.WIDTH
+            ) {
+                this.xPos[line1] +=
+                    this.dimensions.WIDTH * 2;
+                this.xPos[line2] =
+                    this.xPos[line1] -
+                    this.dimensions.WIDTH;
+                this.sourceXPos[line1] =
+                    this.getRandomType() +
+                    this.spritePos.x;
             }
         },
 
@@ -2503,7 +3352,9 @@
          * @param {number} speed
          */
         update: function (deltaTime, speed) {
-            var increment = Math.floor(speed * (FPS / 1000) * deltaTime);
+            var increment = Math.floor(
+                speed * (FPS / 1000) * deltaTime
+            );
 
             if (this.xPos[0] <= 0) {
                 this.updateXPos(0, increment);
@@ -2518,7 +3369,8 @@
          */
         reset: function () {
             this.xPos[0] = 0;
-            this.xPos[1] = HorizonLine.dimensions.WIDTH;
+            this.xPos[1] =
+                HorizonLine.dimensions.WIDTH;
         },
     };
 
@@ -2532,22 +3384,30 @@
      * @param {number} gapCoefficient
      * @constructor
      */
-    function Horizon(canvas, spritePos, dimensions, gapCoefficient) {
+    function Horizon(
+        canvas,
+        spritePos,
+        dimensions,
+        gapCoefficient
+    ) {
         this.canvas = canvas;
-        this.canvasCtx = this.canvas.getContext("2d");
+        this.canvasCtx =
+            this.canvas.getContext("2d");
         this.config = Horizon.config;
         this.dimensions = dimensions;
         this.gapCoefficient = gapCoefficient;
         this.obstacles = [];
         this.obstacleHistory = [];
         this.horizonOffsets = [0, 0];
-        this.cloudFrequency = this.config.CLOUD_FREQUENCY;
+        this.cloudFrequency =
+            this.config.CLOUD_FREQUENCY;
         this.spritePos = spritePos;
         this.nightMode = null;
 
         // Cloud
         this.clouds = [];
-        this.cloudSpeed = this.config.BG_CLOUD_SPEED;
+        this.cloudSpeed =
+            this.config.BG_CLOUD_SPEED;
 
         // Horizon
         this.horizonLine = null;
@@ -2572,8 +3432,15 @@
          */
         init: function () {
             this.addCloud();
-            this.horizonLine = new HorizonLine(this.canvas, this.spritePos.HORIZON);
-            this.nightMode = new NightMode(this.canvas, this.spritePos.MOON, this.dimensions.WIDTH);
+            this.horizonLine = new HorizonLine(
+                this.canvas,
+                this.spritePos.HORIZON
+            );
+            this.nightMode = new NightMode(
+                this.canvas,
+                this.spritePos.MOON,
+                this.dimensions.WIDTH
+            );
         },
 
         /**
@@ -2584,14 +3451,28 @@
          *     ease in section.
          * @param {boolean} showNightMode Night mode activated.
          */
-        update: function (deltaTime, currentSpeed, updateObstacles, showNightMode) {
+        update: function (
+            deltaTime,
+            currentSpeed,
+            updateObstacles,
+            showNightMode
+        ) {
             this.runningTime += deltaTime;
-            this.horizonLine.update(deltaTime, currentSpeed);
+            this.horizonLine.update(
+                deltaTime,
+                currentSpeed
+            );
             this.nightMode.update(showNightMode);
-            this.updateClouds(deltaTime, currentSpeed);
+            this.updateClouds(
+                deltaTime,
+                currentSpeed
+            );
 
             if (updateObstacles) {
-                this.updateObstacles(deltaTime, currentSpeed);
+                this.updateObstacles(
+                    deltaTime,
+                    currentSpeed
+                );
             }
         },
 
@@ -2600,30 +3481,49 @@
          * @param {number} deltaTime
          * @param {number} currentSpeed
          */
-        updateClouds: function (deltaTime, speed) {
-            var cloudSpeed = (this.cloudSpeed / 1000) * deltaTime * speed;
+        updateClouds: function (
+            deltaTime,
+            speed
+        ) {
+            var cloudSpeed =
+                (this.cloudSpeed / 1000) *
+                deltaTime *
+                speed;
             var numClouds = this.clouds.length;
 
             if (numClouds) {
-                for (var i = numClouds - 1; i >= 0; i--) {
-                    this.clouds[i].update(cloudSpeed);
+                for (
+                    var i = numClouds - 1;
+                    i >= 0;
+                    i--
+                ) {
+                    this.clouds[i].update(
+                        cloudSpeed
+                    );
                 }
 
-                var lastCloud = this.clouds[numClouds - 1];
+                var lastCloud =
+                    this.clouds[numClouds - 1];
 
                 // Check for adding a new cloud.
                 if (
-                    numClouds < this.config.MAX_CLOUDS &&
-                    this.dimensions.WIDTH - lastCloud.xPos > lastCloud.cloudGap &&
-                    this.cloudFrequency > Math.random()
+                    numClouds <
+                        this.config.MAX_CLOUDS &&
+                    this.dimensions.WIDTH -
+                        lastCloud.xPos >
+                        lastCloud.cloudGap &&
+                    this.cloudFrequency >
+                        Math.random()
                 ) {
                     this.addCloud();
                 }
 
                 // Remove expired clouds.
-                this.clouds = this.clouds.filter(function (obj) {
-                    return !obj.remove;
-                });
+                this.clouds = this.clouds.filter(
+                    function (obj) {
+                        return !obj.remove;
+                    }
+                );
             } else {
                 this.addCloud();
             }
@@ -2634,13 +3534,24 @@
          * @param {number} deltaTime
          * @param {number} currentSpeed
          */
-        updateObstacles: function (deltaTime, currentSpeed) {
+        updateObstacles: function (
+            deltaTime,
+            currentSpeed
+        ) {
             // Obstacles, move to Horizon layer.
-            var updatedObstacles = this.obstacles.slice(0);
+            var updatedObstacles =
+                this.obstacles.slice(0);
 
-            for (var i = 0; i < this.obstacles.length; i++) {
+            for (
+                var i = 0;
+                i < this.obstacles.length;
+                i++
+            ) {
                 var obstacle = this.obstacles[i];
-                obstacle.update(deltaTime, currentSpeed);
+                obstacle.update(
+                    deltaTime,
+                    currentSpeed
+                );
 
                 // Clean up existing obstacles.
                 if (obstacle.remove) {
@@ -2650,16 +3561,23 @@
             this.obstacles = updatedObstacles;
 
             if (this.obstacles.length > 0) {
-                var lastObstacle = this.obstacles[this.obstacles.length - 1];
+                var lastObstacle =
+                    this.obstacles[
+                        this.obstacles.length - 1
+                    ];
 
                 if (
                     lastObstacle &&
                     !lastObstacle.followingObstacleCreated &&
                     lastObstacle.isVisible() &&
-                    lastObstacle.xPos + lastObstacle.width + lastObstacle.gap <
+                    lastObstacle.xPos +
+                        lastObstacle.width +
+                        lastObstacle.gap <
                         this.dimensions.WIDTH
                 ) {
-                    this.addNewObstacle(currentSpeed);
+                    this.addNewObstacle(
+                        currentSpeed
+                    );
                     lastObstacle.followingObstacleCreated = true;
                 }
             } else {
@@ -2677,18 +3595,28 @@
          * @param {number} currentSpeed
          */
         addNewObstacle: function (currentSpeed) {
-            var obstacleTypeIndex = getRandomNum(0, Obstacle.types.length - 1);
-            var obstacleType = Obstacle.types[obstacleTypeIndex];
+            var obstacleTypeIndex = getRandomNum(
+                0,
+                Obstacle.types.length - 1
+            );
+            var obstacleType =
+                Obstacle.types[obstacleTypeIndex];
 
             // Check for multiples of the same type of obstacle.
             // Also check obstacle is available at current speed.
             if (
-                this.duplicateObstacleCheck(obstacleType.type) ||
-                currentSpeed < obstacleType.minSpeed
+                this.duplicateObstacleCheck(
+                    obstacleType.type
+                ) ||
+                currentSpeed <
+                    obstacleType.minSpeed
             ) {
                 this.addNewObstacle(currentSpeed);
             } else {
-                var obstacleSpritePos = this.spritePos[obstacleType.type];
+                var obstacleSpritePos =
+                    this.spritePos[
+                        obstacleType.type
+                    ];
 
                 this.obstacles.push(
                     new Obstacle(
@@ -2702,10 +3630,18 @@
                     )
                 );
 
-                this.obstacleHistory.unshift(obstacleType.type);
+                this.obstacleHistory.unshift(
+                    obstacleType.type
+                );
 
-                if (this.obstacleHistory.length > 1) {
-                    this.obstacleHistory.splice(Runner.config.MAX_OBSTACLE_DUPLICATION);
+                if (
+                    this.obstacleHistory.length >
+                    1
+                ) {
+                    this.obstacleHistory.splice(
+                        Runner.config
+                            .MAX_OBSTACLE_DUPLICATION
+                    );
                 }
             }
         },
@@ -2715,14 +3651,27 @@
          * Maximum duplication is set in config value MAX_OBSTACLE_DUPLICATION.
          * @return {boolean}
          */
-        duplicateObstacleCheck: function (nextObstacleType) {
+        duplicateObstacleCheck: function (
+            nextObstacleType
+        ) {
             var duplicateCount = 0;
 
-            for (var i = 0; i < this.obstacleHistory.length; i++) {
+            for (
+                var i = 0;
+                i < this.obstacleHistory.length;
+                i++
+            ) {
                 duplicateCount =
-                    this.obstacleHistory[i] == nextObstacleType ? duplicateCount + 1 : 0;
+                    this.obstacleHistory[i] ==
+                    nextObstacleType
+                        ? duplicateCount + 1
+                        : 0;
             }
-            return duplicateCount >= Runner.config.MAX_OBSTACLE_DUPLICATION;
+            return (
+                duplicateCount >=
+                Runner.config
+                    .MAX_OBSTACLE_DUPLICATION
+            );
         },
 
         /**
@@ -2749,7 +3698,13 @@
          * Add a new cloud to the horizon.
          */
         addCloud: function () {
-            this.clouds.push(new Cloud(this.canvas, this.spritePos.CLOUD, this.dimensions.WIDTH));
+            this.clouds.push(
+                new Cloud(
+                    this.canvas,
+                    this.spritePos.CLOUD,
+                    this.dimensions.WIDTH
+                )
+            );
         },
     };
 })();
@@ -2758,4 +3713,7 @@ function onDocumentLoad() {
     new Runner("#gameBox"); // Default: .interstitial-wrapper
 }
 
-document.addEventListener("DOMContentLoaded", onDocumentLoad);
+document.addEventListener(
+    "DOMContentLoaded",
+    onDocumentLoad
+);

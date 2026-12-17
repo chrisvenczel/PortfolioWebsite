@@ -44,7 +44,8 @@ function windowResized() {
     // p5 can fire this before setup() has run (e.g. while preload is pending)
     if (!cnv) return;
 
-    var canvH = windowHeight - headerH - footerH - 30;
+    var canvH =
+        windowHeight - headerH - footerH - 30;
     var canvW = windowWidth - 10;
 
     resizeCanvas(canvW, canvH);
@@ -77,7 +78,9 @@ function tooSmallError() {
 let fontFamily;
 let roboto;
 function preload() {
-    fontFamily = loadFont("Sketches/WelcomeScreen/BERNHC.TTF");
+    fontFamily = loadFont(
+        "Sketches/WelcomeScreen/BERNHC.TTF"
+    );
     roboto = "Roboto";
 }
 
@@ -92,7 +95,9 @@ function setup() {
 }
 
 function randomKey(items) {
-    return items[Math.floor(Math.random() * items.length)];
+    return items[
+        Math.floor(Math.random() * items.length)
+    ];
 }
 
 function drawText() {
@@ -110,10 +115,19 @@ function drawText() {
     while (txtY < height - lineHeight) {
         let line = "";
         while (true) {
-            let newHello = helloDict[randomKey(langKeys)] + " • ";
-            if (textWidth(line) + textWidth(newHello) >= width) {
+            let newHello =
+                helloDict[randomKey(langKeys)] +
+                " • ";
+            if (
+                textWidth(line) +
+                    textWidth(newHello) >=
+                width
+            ) {
                 // remove the last symbol
-                line = line.substring(0, line.length - 3);
+                line = line.substring(
+                    0,
+                    line.length - 3
+                );
                 break;
             } else {
                 line += newHello;

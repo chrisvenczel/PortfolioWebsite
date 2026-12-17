@@ -39,17 +39,24 @@ function defaultSetup() {
 }
 
 function windowResized() {
-    var canvH = windowHeight - headerH - footerH - 30;
+    var canvH =
+        windowHeight - headerH - footerH - 30;
     var canvW = windowWidth;
-    var calcW = canvH * (aspectRatioTop / aspectRatioBottom);
+    var calcW =
+        canvH *
+        (aspectRatioTop / aspectRatioBottom);
 
     // Maintain 1:1 ratio based off height
     if (calcW > canvW) {
         // Width is limiting factor
-        canvH = canvW / (aspectRatioTop / aspectRatioBottom);
+        canvH =
+            canvW /
+            (aspectRatioTop / aspectRatioBottom);
     } else {
         // Height is limiting factor
-        canvW = canvH * (aspectRatioTop / aspectRatioBottom);
+        canvW =
+            canvH *
+            (aspectRatioTop / aspectRatioBottom);
     }
 
     // Set the "too small" flag
@@ -108,7 +115,8 @@ let polygonTitle;
 let vertNumSlot;
 
 function Attractor(num) {
-    let angle = -HALF_PI + num * (TWO_PI / vertNum);
+    let angle =
+        -HALF_PI + num * (TWO_PI / vertNum);
     this.x = width / 2 + radius * cos(angle);
     this.y = height / 2 + radius * sin(angle);
 
@@ -131,8 +139,14 @@ function Dot() {
         }
 
         this.prevNum = num;
-        this.x = this.x + (attractors[num].x - this.x) * jumpLength;
-        this.y = this.y + (attractors[num].y - this.y) * jumpLength;
+        this.x =
+            this.x +
+            (attractors[num].x - this.x) *
+                jumpLength;
+        this.y =
+            this.y +
+            (attractors[num].y - this.y) *
+                jumpLength;
     };
 
     this.show = function () {
@@ -152,8 +166,12 @@ function setup() {
         attractors.push(new Attractor(i));
     }
 
-    vertNumRange = document.getElementById("vertNumRange");
-    vertNumTitle = document.getElementById("vertNumTitle");
+    vertNumRange = document.getElementById(
+        "vertNumRange"
+    );
+    vertNumTitle = document.getElementById(
+        "vertNumTitle"
+    );
     vertNumRange.addEventListener(
         "change",
         function () {
@@ -170,13 +188,17 @@ function setup() {
     vertNumRange.addEventListener(
         "input",
         function () {
-            vertNumTitle.innerText = "Number of Vertices: " + vertNumRange.value;
+            vertNumTitle.innerText =
+                "Number of Vertices: " +
+                vertNumRange.value;
         },
         false
     );
 
-    ruleRange = document.getElementById("ruleRange");
-    ruleTitle = document.getElementById("ruleTitle");
+    ruleRange =
+        document.getElementById("ruleRange");
+    ruleTitle =
+        document.getElementById("ruleTitle");
     ruleRange.addEventListener(
         "change",
         function () {
@@ -189,9 +211,13 @@ function setup() {
         "input",
         function () {
             if (ruleRange.value == 0) {
-                ruleTitle.innerText = "Skip vertex if it is the same as the previous vertex.";
-            } else if (ruleRange.value == vertNum) {
-                ruleTitle.innerHTML = "Default <i>(Don't Skip Vertices)</i>";
+                ruleTitle.innerText =
+                    "Skip vertex if it is the same as the previous vertex.";
+            } else if (
+                ruleRange.value == vertNum
+            ) {
+                ruleTitle.innerHTML =
+                    "Default <i>(Don't Skip Vertices)</i>";
             } else {
                 ruleTitle.innerText =
                     "Skip vertex if it is " +
@@ -203,12 +229,16 @@ function setup() {
     );
     ruleRange.value = vertNum;
 
-    jumpRange = document.getElementById("jumpRange");
-    jumpTitle = document.getElementById("jumpTitle");
+    jumpRange =
+        document.getElementById("jumpRange");
+    jumpTitle =
+        document.getElementById("jumpTitle");
     jumpRange.addEventListener(
         "change",
         function () {
-            jumpLength = (jumpRange.value / 100).toFixed(2);
+            jumpLength = (
+                jumpRange.value / 100
+            ).toFixed(2);
             reset();
         },
         false
@@ -216,30 +246,50 @@ function setup() {
     jumpRange.addEventListener(
         "input",
         function () {
-            jumpTitle.innerText = "Jump Length: " + (jumpRange.value / 100).toFixed(2);
+            jumpTitle.innerText =
+                "Jump Length: " +
+                (jumpRange.value / 100).toFixed(
+                    2
+                );
         },
         false
     );
 
-    vertNumSlot = document.getElementById("vertNumSlot");
-    polygonRadioBtn = document.getElementsByClassName("polygonRadioBtn");
-    polygonRadioBtn[0].addEventListener("input", function () {
-        polygonTitle.innerText = "Polygon: Regular";
-        shapeType = "regular";
-        attractors = [];
-        for (let i = 0; i < vertNum; i++) {
-            attractors.push(new Attractor(i));
+    vertNumSlot = document.getElementById(
+        "vertNumSlot"
+    );
+    polygonRadioBtn =
+        document.getElementsByClassName(
+            "polygonRadioBtn"
+        );
+    polygonRadioBtn[0].addEventListener(
+        "input",
+        function () {
+            polygonTitle.innerText =
+                "Polygon: Regular";
+            shapeType = "regular";
+            attractors = [];
+            for (let i = 0; i < vertNum; i++) {
+                attractors.push(new Attractor(i));
+            }
+            reset();
+            vertNumSlot.style.display =
+                "table-cell";
         }
-        reset();
-        vertNumSlot.style.display = "table-cell";
-    });
-    polygonRadioBtn[1].addEventListener("input", function () {
-        polygonTitle.innerText = "Polygon: Custom";
-        shapeType = "irregular";
-        attractors = [];
-        vertNumSlot.style.display = "none";
-    });
-    polygonTitle = document.getElementById("polygonTitle");
+    );
+    polygonRadioBtn[1].addEventListener(
+        "input",
+        function () {
+            polygonTitle.innerText =
+                "Polygon: Custom";
+            shapeType = "irregular";
+            attractors = [];
+            vertNumSlot.style.display = "none";
+        }
+    );
+    polygonTitle = document.getElementById(
+        "polygonTitle"
+    );
 
     reset();
 }
@@ -253,12 +303,19 @@ function setRules() {
     ruleRange.max = vertNum;
     ruleRange.value = vertNum;
     mode = vertNum;
-    ruleTitle.innerHTML = "Default <i>(Don't Skip Vertices)</i>";
+    ruleTitle.innerHTML =
+        "Default <i>(Don't Skip Vertices)</i>";
 }
 
 function mouseClicked() {
     // Check if it was on the canvas
-    if (mouseX < width && mouseX > 0 && mouseY < height && mouseY > 0 && shapeType == "irregular") {
+    if (
+        mouseX < width &&
+        mouseX > 0 &&
+        mouseY < height &&
+        mouseY > 0 &&
+        shapeType == "irregular"
+    ) {
         if (attractors.length < 10) {
             let vertex = new Attractor(0);
             vertex.x = mouseX;
@@ -319,12 +376,20 @@ function draw() {
             endShape(CLOSE);
 
             // Draw the attractors
-            for (let i = 0; i < attractors.length; i++) {
+            for (
+                let i = 0;
+                i < attractors.length;
+                i++
+            ) {
                 attractors[i].show();
                 noStroke();
                 textSize(15);
                 fill(0);
-                text(i + 1, attractors[i].x, attractors[i].y - 15);
+                text(
+                    i + 1,
+                    attractors[i].x,
+                    attractors[i].y - 15
+                );
             }
 
             // Vertex Counter
@@ -336,7 +401,13 @@ function draw() {
             textAlign(CENTER, CENTER);
             noStroke();
             fill(0);
-            text("Vertices: " + attractors.length, width - 150, 0, 150, 60);
+            text(
+                "Vertices: " + attractors.length,
+                width - 150,
+                0,
+                150,
+                60
+            );
 
             debugOutline();
         }

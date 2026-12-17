@@ -39,17 +39,24 @@ function defaultSetup() {
 }
 
 function windowResized() {
-    var canvH = windowHeight - headerH - footerH - 30;
+    var canvH =
+        windowHeight - headerH - footerH - 30;
     var canvW = windowWidth;
-    var calcW = canvH * (aspectRatioTop / aspectRatioBottom);
+    var calcW =
+        canvH *
+        (aspectRatioTop / aspectRatioBottom);
 
     // Maintain 16:9 ratio based off height
     if (calcW > canvW) {
         // Width is limiting factor
-        canvH = canvW / (aspectRatioTop / aspectRatioBottom);
+        canvH =
+            canvW /
+            (aspectRatioTop / aspectRatioBottom);
     } else {
         // Height is limiting factor
-        canvW = canvH * (aspectRatioTop / aspectRatioBottom);
+        canvW =
+            canvH *
+            (aspectRatioTop / aspectRatioBottom);
     }
 
     // Set the "too small" flag
@@ -112,7 +119,8 @@ function setup() {
 
     // The UI
     uiGraphics = createGraphics(width, 40);
-    let ctrlBox = document.getElementById("controlBox");
+    let ctrlBox =
+        document.getElementById("controlBox");
     qualitySlider = createSlider(100, 300, 150);
     qualitySlider.parent(ctrlBox);
     qualitySlider.class("slider");
@@ -151,10 +159,20 @@ function Walker(x, y) {
         colorMode(HSB);
         rectMode(RADIUS);
         if (this.connected) {
-            rect(this.x, this.y, walkerR, walkerR);
+            rect(
+                this.x,
+                this.y,
+                walkerR,
+                walkerR
+            );
         } else if (showWalkers) {
             fill(100, 80, 100);
-            ellipse(this.x, this.y, walkerR, walkerR);
+            ellipse(
+                this.x,
+                this.y,
+                walkerR,
+                walkerR
+            );
         }
         colorMode(RGB);
     };
@@ -191,13 +209,26 @@ function reset() {
 
     if (fromPoint) {
         // Generate from a point
-        brownianTree[0] = new Walker(width / 2, height / 2);
+        brownianTree[0] = new Walker(
+            width / 2,
+            height / 2
+        );
         brownianTree[0].connected = true;
     } else {
         // Generate from line // TODO
-        let numOfStartPoints = floor(width / walkerR);
-        for (let i = 0; i < numOfStartPoints; i++) {
-            walkers[i] = new Walker((i + 0.5) * (width / numOfStartPoints), height / 2);
+        let numOfStartPoints = floor(
+            width / walkerR
+        );
+        for (
+            let i = 0;
+            i < numOfStartPoints;
+            i++
+        ) {
+            walkers[i] = new Walker(
+                (i + 0.5) *
+                    (width / numOfStartPoints),
+                height / 2
+            );
             walkers[i].connected = true;
         }
     }
@@ -219,18 +250,38 @@ function draw() {
         uiGraphics.noStroke();
         uiGraphics.textSize(20);
         uiGraphics.background(0);
-        uiGraphics.text("Quality: " + qualitySlider.value(), width - 125, 30);
+        uiGraphics.text(
+            "Quality: " + qualitySlider.value(),
+            width - 125,
+            30
+        );
 
         colT += 1;
 
         // Stop adding new walkers once max size is reached
-        if (brownianTree.length >= maxTreeSize || !expandObject) {
+        if (
+            brownianTree.length >= maxTreeSize ||
+            !expandObject
+        ) {
             expandObject = false;
             showBounds = false;
-            uiGraphics.text("Done Generating", 20, 30);
+            uiGraphics.text(
+                "Done Generating",
+                20,
+                30
+            );
         } else {
-            let genProg = max((brownianTree.length / maxTreeSize) * 100, 0).toFixed(1);
-            uiGraphics.text("Generating: " + genProg + "%", 20, 30);
+            let genProg = max(
+                (brownianTree.length /
+                    maxTreeSize) *
+                    100,
+                0
+            ).toFixed(1);
+            uiGraphics.text(
+                "Generating: " + genProg + "%",
+                20,
+                30
+            );
         }
 
         // Draw all the walkers
@@ -259,10 +310,22 @@ function draw() {
 
             //print(i);
             // Check if attached
-            for (let n = 0; n < brownianTree.length; n++) {
+            for (
+                let n = 0;
+                n < brownianTree.length;
+                n++
+            ) {
                 if (
-                    abs(walkers[i].x - brownianTree[n].x) <= 2 * walkerR &&
-                    abs(walkers[i].y - brownianTree[n].y) <= 2 * walkerR
+                    abs(
+                        walkers[i].x -
+                            brownianTree[n].x
+                    ) <=
+                        2 * walkerR &&
+                    abs(
+                        walkers[i].y -
+                            brownianTree[n].y
+                    ) <=
+                        2 * walkerR
                 ) {
                     // Add to brownian tree
                     walkers[i].connected = true;
@@ -278,21 +341,38 @@ function draw() {
         let top = height;
         let bottom = 0;
         // Draw brownian tree
-        for (let i = 0; i < brownianTree.length; i++) {
+        for (
+            let i = 0;
+            i < brownianTree.length;
+            i++
+        ) {
             let distFromCenter;
             if (fromPoint) {
                 // Color based on distance from center
                 let calcPntX = width / 2;
                 let calcPntY = height / 2;
-                let xPos = abs(brownianTree[i].x - calcPntX);
-                let yPos = abs(brownianTree[i].y - calcPntY);
-                distFromCenter = sqrt(xPos * xPos + yPos * yPos);
+                let xPos = abs(
+                    brownianTree[i].x - calcPntX
+                );
+                let yPos = abs(
+                    brownianTree[i].y - calcPntY
+                );
+                distFromCenter = sqrt(
+                    xPos * xPos + yPos * yPos
+                );
             } else {
-                distFromCenter = abs(walkers[i].y - height / 2);
+                distFromCenter = abs(
+                    walkers[i].y - height / 2
+                );
             }
 
             colorMode(HSB);
-            fill((distFromCenter * 0.8 + colT) % 360, 100, 100);
+            fill(
+                (distFromCenter * 0.8 + colT) %
+                    360,
+                100,
+                100
+            );
             brownianTree[i].show();
 
             // Calculate bounds of connected object
@@ -321,7 +401,12 @@ function draw() {
         innerBound.rx = right;
         innerBound.ry = bottom;
 
-        ring = max(width / 10 - (right - left + (bottom - top)) / 10, width / 50);
+        ring = max(
+            width / 10 -
+                (right - left + (bottom - top)) /
+                    10,
+            width / 50
+        );
         outerBound.lx = left - ring;
         outerBound.ly = top - ring;
         outerBound.rx = right + ring;
@@ -333,8 +418,15 @@ function draw() {
         }
 
         // Add a new walker (not in bounds of object)
-        if (walkers.length < walkerNum && expandObject) {
-            for (let i = 0; i < walkerNum - walkers.length; i++) {
+        if (
+            walkers.length < walkerNum &&
+            expandObject
+        ) {
+            for (
+                let i = 0;
+                i < walkerNum - walkers.length;
+                i++
+            ) {
                 let inBounds = false;
                 let newX;
                 let newY;
@@ -348,16 +440,21 @@ function draw() {
                         newY < outerBound.ry &&
                         newY > outerBound.ly &&
                         !(
-                            newX < innerBound.rx &&
-                            newX > innerBound.lx &&
-                            newY < innerBound.ry &&
+                            newX <
+                                innerBound.rx &&
+                            newX >
+                                innerBound.lx &&
+                            newY <
+                                innerBound.ry &&
                             newY > innerBound.ly
                         )
                     ) {
                         inBounds = true;
                     }
                 }
-                walkers.push(new Walker(newX, newY));
+                walkers.push(
+                    new Walker(newX, newY)
+                );
             }
         }
 

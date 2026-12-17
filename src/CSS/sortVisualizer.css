@@ -98,7 +98,11 @@
 
 .ctrlBtn {
     box-shadow: inset 0px 1px 0px 0px #ffffff;
-    background: linear-gradient(to bottom, #ffffff 5%, #f6f6f6 100%);
+    background: linear-gradient(
+        to bottom,
+        #ffffff 5%,
+        #f6f6f6 100%
+    );
     background-color: #ffffff;
     border-radius: 6px;
     border: 1px solid #dcdcdc;
@@ -115,7 +119,11 @@
     text-align: center;
 }
 .ctrlBtn:hover {
-    background: linear-gradient(to bottom, #f6f6f6 5%, #ffffff 100%);
+    background: linear-gradient(
+        to bottom,
+        #f6f6f6 5%,
+        #ffffff 100%
+    );
     background-color: #f6f6f6;
 }
 .ctrlBtn:active {
@@ -149,7 +157,8 @@
     width: 0;
     height: 0;
     border-style: solid;
-    border-color: transparent rgb(200, 200, 200) transparent transparent;
+    border-color: transparent rgb(200, 200, 200)
+        transparent transparent;
     border-width: 10px 14px 10px 15px;
     left: -13px;
     top: 5px;
@@ -169,10 +178,12 @@
     transition: all 0.2s ease-out;
 }
 .speaker:hover span:before {
-    transform: scale(0.8) translate(-3px, 0) rotate(42deg);
+    transform: scale(0.8) translate(-3px, 0)
+        rotate(42deg);
 }
 .speaker.mute span:before {
-    transform: scale(0.5) translate(-15px, 0) rotate(36deg);
+    transform: scale(0.5) translate(-15px, 0)
+        rotate(36deg);
     opacity: 0;
 }
 
@@ -290,7 +301,9 @@ html {
 }
 
 a:hover {
-    filter: drop-shadow(-5px 5px 0px var(--lightAccent));
+    filter: drop-shadow(
+        -5px 5px 0px var(--lightAccent)
+    );
     cursor: pointer;
     transition: all 0.1s ease-in-out;
     transform: scale(1.025);

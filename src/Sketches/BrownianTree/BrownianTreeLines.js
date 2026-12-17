@@ -39,17 +39,24 @@ function defaultSetup() {
 }
 
 function windowResized() {
-    var canvH = windowHeight - headerH - footerH - 30;
+    var canvH =
+        windowHeight - headerH - footerH - 30;
     var canvW = windowWidth;
-    var calcW = canvH * (aspectRatioTop / aspectRatioBottom);
+    var calcW =
+        canvH *
+        (aspectRatioTop / aspectRatioBottom);
 
     // Maintain 16:9 ratio based off height
     if (calcW > canvW) {
         // Width is limiting factor
-        canvH = canvW / (aspectRatioTop / aspectRatioBottom);
+        canvH =
+            canvW /
+            (aspectRatioTop / aspectRatioBottom);
     } else {
         // Height is limiting factor
-        canvW = canvH * (aspectRatioTop / aspectRatioBottom);
+        canvW =
+            canvH *
+            (aspectRatioTop / aspectRatioBottom);
     }
 
     // Set the "too small" flag
@@ -116,11 +123,16 @@ let fromPointNext = true;
 
 function setup() {
     // The UI
-    changesLbl = document.getElementById("changesLbl");
-    generateLbl = document.getElementById("generationLabel");
-    qualityLbl = document.getElementById("qualityLbl");
+    changesLbl =
+        document.getElementById("changesLbl");
+    generateLbl = document.getElementById(
+        "generationLabel"
+    );
+    qualityLbl =
+        document.getElementById("qualityLbl");
 
-    let qualityBox = document.getElementById("qualityBox");
+    let qualityBox =
+        document.getElementById("qualityBox");
     qualitySlider = createSlider(100, 300, 150);
     qualitySlider.parent(qualityBox);
     qualitySlider.class("slider");
@@ -129,15 +141,22 @@ function setup() {
     playBtn = document.getElementById("play");
     playBtn.onclick = reset;
 
-    spawnType = document.getElementsByClassName("spawn");
-    spawnType[0].addEventListener("input", function () {
-        fromPointNext = true;
-        changesLbl.style.display = "block";
-    });
-    spawnType[1].addEventListener("input", function () {
-        fromPointNext = false;
-        changesLbl.style.display = "block";
-    });
+    spawnType =
+        document.getElementsByClassName("spawn");
+    spawnType[0].addEventListener(
+        "input",
+        function () {
+            fromPointNext = true;
+            changesLbl.style.display = "block";
+        }
+    );
+    spawnType[1].addEventListener(
+        "input",
+        function () {
+            fromPointNext = false;
+            changesLbl.style.display = "block";
+        }
+    );
 
     defaultSetup();
 
@@ -149,8 +168,15 @@ function setup() {
 }
 
 function newQuality() {
-    let qualityNum = map(qualitySlider.value(), 100, 300, 1, 100).toFixed(0);
-    qualityLbl.innerText = "Quality: " + qualityNum + "%";
+    let qualityNum = map(
+        qualitySlider.value(),
+        100,
+        300,
+        1,
+        100
+    ).toFixed(0);
+    qualityLbl.innerText =
+        "Quality: " + qualityNum + "%";
     changesLbl.style.display = "block";
 }
 
@@ -184,24 +210,49 @@ function Branch(x1, y1, x2, y2) {
         let yPos = abs(this.y1 - calcPntY);
         let distFromCenter;
         if (fromPoint) {
-            distFromCenter = sqrt(xPos * xPos + yPos * yPos);
+            distFromCenter = sqrt(
+                xPos * xPos + yPos * yPos
+            );
         } else {
-            distFromCenter = abs(this.y1 - centerVect.y);
+            distFromCenter = abs(
+                this.y1 - centerVect.y
+            );
         }
         colorMode(HSB);
-        let lineHue = (distFromCenter * 0.8 + colT) % 360;
+        let lineHue =
+            (distFromCenter * 0.8 + colT) % 360;
         stroke(lineHue, 100, 100);
         let innerW = map(quality, 100, 300, 8, 5);
         let outerW = 2;
-        let thicknessVal = distFromCenter / ((innerBound.ry - innerBound.ly) / 2);
-        if (map(thicknessVal, 0, 1, innerW, outerW) > max(innerW, outerW)) {
+        let thicknessVal =
+            distFromCenter /
+            ((innerBound.ry - innerBound.ly) / 2);
+        if (
+            map(
+                thicknessVal,
+                0,
+                1,
+                innerW,
+                outerW
+            ) > max(innerW, outerW)
+        ) {
             thicknessVal = min(innerW, outerW);
         } else {
-            thicknessVal = map(thicknessVal, 0, 1, innerW, outerW);
+            thicknessVal = map(
+                thicknessVal,
+                0,
+                1,
+                innerW,
+                outerW
+            );
         }
         strokeWeight(0);
         fill(lineHue, 100, 100);
-        ellipse(this.x2, this.y2, thicknessVal * 1.25);
+        ellipse(
+            this.x2,
+            this.y2,
+            thicknessVal * 1.25
+        );
         strokeWeight(thicknessVal);
         line(this.x1, this.y1, this.x2, this.y2);
     };
@@ -217,7 +268,12 @@ function Walker(x, y) {
         rectMode(RADIUS);
         if (showWalkers) {
             fill(100, 80, 100);
-            ellipse(this.x, this.y, walkerR, walkerR);
+            ellipse(
+                this.x,
+                this.y,
+                walkerR,
+                walkerR
+            );
         }
         colorMode(RGB);
     };
@@ -252,10 +308,20 @@ function reset() {
     quality = qualitySlider.value();
     changesLbl.style.display = "none";
 
-    let qualityNum = map(quality, 100, 300, 1, 100).toFixed(0);
-    qualityLbl.innerText = "Quality: " + qualityNum + "%";
+    let qualityNum = map(
+        quality,
+        100,
+        300,
+        1,
+        100
+    ).toFixed(0);
+    qualityLbl.innerText =
+        "Quality: " + qualityNum + "%";
 
-    centerVect = createVector(width / 2, height / 2 - height / 18);
+    centerVect = createVector(
+        width / 2,
+        height / 2 - height / 18
+    );
 
     if (fromPointNext) {
         // Generate from a point
@@ -269,12 +335,21 @@ function reset() {
     } else {
         // Generate from line // TODO
         fromPoint = false;
-        let numOfStartPoints = floor(width / walkerR / 4);
-        for (let i = 0; i < numOfStartPoints; i++) {
+        let numOfStartPoints = floor(
+            width / walkerR / 4
+        );
+        for (
+            let i = 0;
+            i < numOfStartPoints;
+            i++
+        ) {
             brownianTree[i] = new Branch(
-                (i + 0.5) * (width / numOfStartPoints),
+                (i + 0.5) *
+                    (width / numOfStartPoints),
                 centerVect.y,
-                (i + 0.5) * (width / numOfStartPoints) + walkerR * 3,
+                (i + 0.5) *
+                    (width / numOfStartPoints) +
+                    walkerR * 3,
                 centerVect.y
             );
         }
@@ -297,13 +372,23 @@ function draw() {
         colT += 1;
 
         // Stop adding new walkers once max size is reached
-        if (brownianTree.length >= maxTreeSize || !expandObject) {
+        if (
+            brownianTree.length >= maxTreeSize ||
+            !expandObject
+        ) {
             expandObject = false;
             showBounds = false;
-            generateLbl.innerText = "Done Generating";
+            generateLbl.innerText =
+                "Done Generating";
         } else {
-            let genProg = max((brownianTree.length / maxTreeSize) * 100, 0).toFixed(1);
-            generateLbl.innerText = "Generating: " + genProg + "%";
+            let genProg = max(
+                (brownianTree.length /
+                    maxTreeSize) *
+                    100,
+                0
+            ).toFixed(1);
+            generateLbl.innerText =
+                "Generating: " + genProg + "%";
         }
 
         // Draw all the walkers
@@ -312,7 +397,10 @@ function draw() {
             walkers[i].show();
 
             // Stop growing if the brownian tree has reached top or bottom of the screen
-            if (walkers[i].y < 0 || walkers[i].y > height) {
+            if (
+                walkers[i].y < 0 ||
+                walkers[i].y > height
+            ) {
                 expandObject = false;
             }
 
@@ -334,10 +422,22 @@ function draw() {
             }
 
             // Check if colliding
-            for (let n = 0; n < brownianTree.length; n++) {
+            for (
+                let n = 0;
+                n < brownianTree.length;
+                n++
+            ) {
                 if (
-                    abs(walkers[i].x - brownianTree[n].x2) <= 2 * walkerR &&
-                    abs(walkers[i].y - brownianTree[n].y2) <= 2 * walkerR
+                    abs(
+                        walkers[i].x -
+                            brownianTree[n].x2
+                    ) <=
+                        2 * walkerR &&
+                    abs(
+                        walkers[i].y -
+                            brownianTree[n].y2
+                    ) <=
+                        2 * walkerR
                 ) {
                     // Add to a branch to the brownian tree
                     let newBranch = new Branch(
@@ -358,7 +458,11 @@ function draw() {
         let top = height;
         let bottom = 0;
         // Draw the brownian tree
-        for (let i = 0; i < brownianTree.length; i++) {
+        for (
+            let i = 0;
+            i < brownianTree.length;
+            i++
+        ) {
             brownianTree[i].show();
 
             // Calculate the bounds of the brownian tree
@@ -387,7 +491,12 @@ function draw() {
         innerBound.rx = right;
         innerBound.ry = bottom;
 
-        ring = max(width / 10 - (right - left + (bottom - top)) / 10, width / 50);
+        ring = max(
+            width / 10 -
+                (right - left + (bottom - top)) /
+                    10,
+            width / 50
+        );
         outerBound.lx = left - ring;
         outerBound.ly = top - ring;
         outerBound.rx = right + ring;
@@ -399,8 +508,15 @@ function draw() {
         }
 
         // Add a new walker (between inner and outer bounds)
-        if (walkers.length < walkerNum && expandObject) {
-            for (let i = 0; i < walkerNum - walkers.length; i++) {
+        if (
+            walkers.length < walkerNum &&
+            expandObject
+        ) {
+            for (
+                let i = 0;
+                i < walkerNum - walkers.length;
+                i++
+            ) {
                 let inBounds = false;
                 let newX;
                 let newY;
@@ -414,16 +530,21 @@ function draw() {
                         newY < outerBound.ry &&
                         newY > outerBound.ly &&
                         !(
-                            newX < innerBound.rx &&
-                            newX > innerBound.lx &&
-                            newY < innerBound.ry &&
+                            newX <
+                                innerBound.rx &&
+                            newX >
+                                innerBound.lx &&
+                            newY <
+                                innerBound.ry &&
                             newY > innerBound.ly
                         )
                     ) {
                         inBounds = true;
                     }
                 }
-                walkers.push(new Walker(newX, newY));
+                walkers.push(
+                    new Walker(newX, newY)
+                );
             }
         }
     }

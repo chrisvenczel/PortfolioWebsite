@@ -39,17 +39,28 @@ function defaultSetup() {
 }
 
 function windowResized() {
-    let canvH = windowHeight - headerH - footerH - 30 - topMenu.clientHeight;
+    let canvH =
+        windowHeight -
+        headerH -
+        footerH -
+        30 -
+        topMenu.clientHeight;
     let canvW = windowWidth;
-    let calcW = canvH * (aspectRatioTop / aspectRatioBottom);
+    let calcW =
+        canvH *
+        (aspectRatioTop / aspectRatioBottom);
 
     // Maintain 16:9 ratio based off height
     if (calcW > canvW) {
         // Width is limiting factor
-        canvH = canvW / (aspectRatioTop / aspectRatioBottom);
+        canvH =
+            canvW /
+            (aspectRatioTop / aspectRatioBottom);
     } else {
         // Height is limiting factor
-        canvW = canvH * (aspectRatioTop / aspectRatioBottom);
+        canvW =
+            canvH *
+            (aspectRatioTop / aspectRatioBottom);
     }
 
     // Set the "too small" flag
@@ -62,7 +73,10 @@ function windowResized() {
     resizeCanvas(canvW, canvH);
 
     let x = (windowWidth - canvW) / 2;
-    cnv.position(x, headerH + topMenu.clientHeight);
+    cnv.position(
+        x,
+        headerH + topMenu.clientHeight
+    );
 
     topMenu.style.width = width + "px";
 
@@ -154,15 +168,23 @@ let intervals = [];
 
 function setup() {
     // The UI
-    projectsMenu = document.getElementById("projectsMenu");
+    projectsMenu = document.getElementById(
+        "projectsMenu"
+    );
 
-    topMenu = document.getElementById("topControlsBar");
+    topMenu = document.getElementById(
+        "topControlsBar"
+    );
 
-    resetBtn = document.getElementById("resetBtn");
-    resetBtn.addEventListener("click", function () {
-        resetMandelbrot();
-        redraw();
-    });
+    resetBtn =
+        document.getElementById("resetBtn");
+    resetBtn.addEventListener(
+        "click",
+        function () {
+            resetMandelbrot();
+            redraw();
+        }
+    );
 
     colBtn = document.getElementById("colBtn");
     colBtn.addEventListener("click", function () {
@@ -177,60 +199,89 @@ function setup() {
 
     loadTxt = document.getElementById("loadText");
 
-    loadBarElem = document.getElementById("myBar");
+    loadBarElem =
+        document.getElementById("myBar");
 
-    qualityTxt = document.getElementById("qualityTxt");
+    qualityTxt =
+        document.getElementById("qualityTxt");
 
-    qualitySlider = document.getElementById("qualitySlider");
-    qualitySlider.addEventListener("input", function () {
-        if (qualitySlider.value == 1) {
-            // Low
-            currentQuality = 10;
-            qualityTxt.innerText = "Quality: Low";
-        } else if (qualitySlider.value == 2) {
-            // Medium
-            currentQuality = 40;
-            qualityTxt.innerText = "Quality: Medium";
-        } else if (qualitySlider.value == 3) {
-            // High
-            currentQuality = 75;
-            qualityTxt.innerText = "Quality: High";
-        } else if (qualitySlider.value == 4) {
-            // Max
-            currentQuality = 100;
-            qualityTxt.innerText = "Quality: Max";
+    qualitySlider = document.getElementById(
+        "qualitySlider"
+    );
+    qualitySlider.addEventListener(
+        "input",
+        function () {
+            if (qualitySlider.value == 1) {
+                // Low
+                currentQuality = 10;
+                qualityTxt.innerText =
+                    "Quality: Low";
+            } else if (qualitySlider.value == 2) {
+                // Medium
+                currentQuality = 40;
+                qualityTxt.innerText =
+                    "Quality: Medium";
+            } else if (qualitySlider.value == 3) {
+                // High
+                currentQuality = 75;
+                qualityTxt.innerText =
+                    "Quality: High";
+            } else if (qualitySlider.value == 4) {
+                // Max
+                currentQuality = 100;
+                qualityTxt.innerText =
+                    "Quality: Max";
+            }
         }
-    });
-    qualitySlider.addEventListener("change", function () {
-        setQuality();
-    });
+    );
+    qualitySlider.addEventListener(
+        "change",
+        function () {
+            setQuality();
+        }
+    );
 
     popUp = document.getElementById("popUp");
-    popUpOverlay = document.getElementById("popUpOverlay");
-    popUpOverlay.addEventListener("click", function () {
-        popUp.style.display = "none";
-        popUpOverlay.style.display = "none";
-        infoOpen = false;
-    });
-    exitPopup = document.getElementById("exitPopup");
-    exitPopup.addEventListener("click", function () {
-        popUp.style.display = "none";
-        popUpOverlay.style.display = "none";
-        infoOpen = false;
-    });
+    popUpOverlay = document.getElementById(
+        "popUpOverlay"
+    );
+    popUpOverlay.addEventListener(
+        "click",
+        function () {
+            popUp.style.display = "none";
+            popUpOverlay.style.display = "none";
+            infoOpen = false;
+        }
+    );
+    exitPopup =
+        document.getElementById("exitPopup");
+    exitPopup.addEventListener(
+        "click",
+        function () {
+            popUp.style.display = "none";
+            popUpOverlay.style.display = "none";
+            infoOpen = false;
+        }
+    );
 
     infoBtn = document.getElementById("infoBtn");
-    infoBtn.addEventListener("click", function () {
-        popUp.style.display = "block";
-        popUpOverlay.style.display = "block";
-        infoOpen = true;
-    });
+    infoBtn.addEventListener(
+        "click",
+        function () {
+            popUp.style.display = "block";
+            popUpOverlay.style.display = "block";
+            infoOpen = true;
+        }
+    );
 
     defaultSetup();
     noLoop();
 
     // Add the canvas styling
-    cnv.style("box-shadow", "0px 2px 4px 0px rgba(0, 0, 0, 0.3)");
+    cnv.style(
+        "box-shadow",
+        "0px 2px 4px 0px rgba(0, 0, 0, 0.3)"
+    );
 
     centerR = -0.5;
     centerI = 0;
@@ -264,7 +315,10 @@ function randomizeColor() {
     isSame = true;
     while (isSame) {
         bWeight = round(random(1, 5));
-        if (bWeight != gWeight && bWeight != rWeight) {
+        if (
+            bWeight != gWeight &&
+            bWeight != rWeight
+        ) {
             isSame = false;
         }
     }
@@ -278,7 +332,10 @@ function renderCooldown() {
     if (!buttonPressed) {
         clearTimeout(cooldownTimer);
         controlCooldown = true;
-        cooldownTimer = setTimeout(deactivateCooldown, cooldownTime);
+        cooldownTimer = setTimeout(
+            deactivateCooldown,
+            cooldownTime
+        );
     } else {
         buttonPressed = false;
         redraw();
@@ -324,11 +381,18 @@ function mousePressed() {
 
 function mouseReleased() {
     if (dragged) {
-        line(clickPoint.x, clickPoint.y, mouseX, mouseY);
+        line(
+            clickPoint.x,
+            clickPoint.y,
+            mouseX,
+            mouseY
+        );
 
         // Get the drag in the x and y directions
-        let xDrag = (mouseX - clickPoint.x) / width;
-        let yDrag = (mouseY - clickPoint.y) / height;
+        let xDrag =
+            (mouseX - clickPoint.x) / width;
+        let yDrag =
+            (mouseY - clickPoint.y) / height;
         // Bound the drag to the screen
         if (xDrag > 1) {
             xDrag = 1;
@@ -376,8 +440,10 @@ function mouseWheel(event) {
 
         let zoomVal = 1.1; // Higher means more sensitive zoom
         if (zoomIn) {
-            graphWidth = graphWidth * (1 / zoomVal);
-            graphHeight = graphHeight * (1 / zoomVal);
+            graphWidth =
+                graphWidth * (1 / zoomVal);
+            graphHeight =
+                graphHeight * (1 / zoomVal);
         } else {
             graphWidth = graphWidth * zoomVal;
             graphHeight = graphHeight * zoomVal;
@@ -402,9 +468,19 @@ function drawUI() {
     let cLength = width / 100;
     blendMode(EXCLUSION);
     // Vertical line
-    line(width / 2, height / 2 - cLength, width / 2, height / 2 + cLength);
+    line(
+        width / 2,
+        height / 2 - cLength,
+        width / 2,
+        height / 2 + cLength
+    );
     // Horizontal line
-    line(width / 2 - cLength, height / 2, width / 2 + cLength, height / 2);
+    line(
+        width / 2 - cLength,
+        height / 2,
+        width / 2 + cLength,
+        height / 2
+    );
 
     // Text
     strokeWeight(0);
@@ -416,14 +492,27 @@ function drawUI() {
     push();
     translate(width / 2, height / 2);
     textAlign(LEFT);
-    text(centerR.toFixed(2) + " + " + centerI.toFixed(2) + "i", width / 120, -height / 100);
+    text(
+        centerR.toFixed(2) +
+            " + " +
+            centerI.toFixed(2) +
+            "i",
+        width / 120,
+        -height / 100
+    );
     pop();
     blendMode(BLEND);
 
     // Zoom Level
-    zoomNum = expo(graphWidth / aspectRatioTop, 3) + "";
+    zoomNum =
+        expo(graphWidth / aspectRatioTop, 3) + "";
     zoomNum = zoomNum.split("e");
-    zoomTxt.innerHTML = "Zoom:<br>" + zoomNum[0] + " x 10<sup>" + zoomNum[1] + "</sup>";
+    zoomTxt.innerHTML =
+        "Zoom:<br>" +
+        zoomNum[0] +
+        " x 10<sup>" +
+        zoomNum[1] +
+        "</sup>";
 }
 
 function expo(x, f) {
@@ -435,7 +524,11 @@ function drawMandelbrot(cr, ci) {
     let zr = 0;
 
     let P = 2;
-    for (let iter = 0; iter < iterations; iter++) {
+    for (
+        let iter = 0;
+        iter < iterations;
+        iter++
+    ) {
         let zrtemp = zr;
 
         zr = zr * zr - zi * zi + cr;
@@ -445,7 +538,15 @@ function drawMandelbrot(cr, ci) {
         if (abs_z > P * P * 10) {
             // Number is not part of the set
             // Has smoothing to look better
-            return (iter + 1 - Math.log(Math.log(Math.sqrt(abs_z))) / Math.log(P)) / iterations;
+            return (
+                (iter +
+                    1 -
+                    Math.log(
+                        Math.log(Math.sqrt(abs_z))
+                    ) /
+                        Math.log(P)) /
+                iterations
+            );
         }
     }
     // This value is part of the set
@@ -453,15 +554,33 @@ function drawMandelbrot(cr, ci) {
 }
 
 function calculateDrawing(r, i, rMax, iMax) {
-    let rPos = map(r, 0, rMax, centerR - graphWidth / 2, centerR + graphWidth / 2);
-    let iPos = map(i, 0, iMax, centerI + graphHeight / 2, centerI - graphHeight / 2);
+    let rPos = map(
+        r,
+        0,
+        rMax,
+        centerR - graphWidth / 2,
+        centerR + graphWidth / 2
+    );
+    let iPos = map(
+        i,
+        0,
+        iMax,
+        centerI + graphHeight / 2,
+        centerI - graphHeight / 2
+    );
 
     let col;
     let colVal = drawMandelbrot(rPos, iPos);
 
-    let rCol = Math.floor(Math.sin(Math.PI * rWeight * colVal) * 255);
-    let gCol = Math.floor(Math.sin(Math.PI * gWeight * colVal) * 255);
-    let bCol = Math.floor(Math.sin(Math.PI * bWeight * colVal) * 255);
+    let rCol = Math.floor(
+        Math.sin(Math.PI * rWeight * colVal) * 255
+    );
+    let gCol = Math.floor(
+        Math.sin(Math.PI * gWeight * colVal) * 255
+    );
+    let bCol = Math.floor(
+        Math.sin(Math.PI * bWeight * colVal) * 255
+    );
 
     if (colVal == 1) {
         col = color(0, 0, 0);
@@ -480,7 +599,11 @@ function showDrawing() {
         loadBarElem.style.display = "none";
 
         // Stop any current full renders
-        for (let i = 0; i < intervals.length; i++) {
+        for (
+            let i = 0;
+            i < intervals.length;
+            i++
+        ) {
             clearInterval(intervals[i]);
         }
         intervals = [];
@@ -504,14 +627,19 @@ function draw() {
         } else {
             // Starts a full quality render
             // Stop any current full renders
-            for (let i = 0; i < intervals.length; i++) {
+            for (
+                let i = 0;
+                i < intervals.length;
+                i++
+            ) {
                 clearInterval(intervals[i]);
             }
             intervals = [];
 
             loadBarElem.style.display = "block";
             loadBarElem.style.width = 0 + "%";
-            loadTxt.innerText = "Loading: " + 0 + "%";
+            loadTxt.innerText =
+                "Loading: " + 0 + "%";
             isFullQuality = true;
             sizeFactor = currentQuality / 100;
         }
@@ -529,18 +657,40 @@ function draw() {
                 let i = 0;
                 intervals.push(
                     setInterval(function () {
-                        let intervalNum = intervals.length;
+                        let intervalNum =
+                            intervals.length;
                         if (i < iMax) {
-                            calculateDrawing(r, i, rMax, iMax);
+                            calculateDrawing(
+                                r,
+                                i,
+                                rMax,
+                                iMax
+                            );
                             // Update the loading bar
-                            if (loadPercent >= 100) {
+                            if (
+                                loadPercent >= 100
+                            ) {
                                 loadPercent = 0;
                             } else {
-                                pxVal = i * rMax + r;
-                                loadPercent = ((100 * pxVal) / (rMax * iMax)).toFixed(0);
-                                if (loadPercent % 10 == 0) {
-                                    loadBarElem.style.width = loadPercent + "%";
-                                    loadTxt.innerText = "Loading: " + loadPercent + "%";
+                                pxVal =
+                                    i * rMax + r;
+                                loadPercent = (
+                                    (100 *
+                                        pxVal) /
+                                    (rMax * iMax)
+                                ).toFixed(0);
+                                if (
+                                    loadPercent %
+                                        10 ==
+                                    0
+                                ) {
+                                    loadBarElem.style.width =
+                                        loadPercent +
+                                        "%";
+                                    loadTxt.innerText =
+                                        "Loading: " +
+                                        loadPercent +
+                                        "%";
                                 }
                             }
                         } else {
@@ -550,7 +700,11 @@ function draw() {
                             }
 
                             // Stop loop
-                            clearInterval(intervals[intervalNum]);
+                            clearInterval(
+                                intervals[
+                                    intervalNum
+                                ]
+                            );
                         }
                         i++;
                     }, 0)
@@ -558,7 +712,12 @@ function draw() {
             } else {
                 // Render synchronously
                 for (i = 0; i < iMax; i++) {
-                    calculateDrawing(r, i, rMax, iMax);
+                    calculateDrawing(
+                        r,
+                        i,
+                        rMax,
+                        iMax
+                    );
                 }
             }
         }
