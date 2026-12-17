@@ -56,8 +56,6 @@ jobs:
           rm -rf dist && mkdir dist
           wget \
             --mirror \
-            --convert-links \
-            --adjust-extension \
             --no-host-directories \
             --directory-prefix=dist \
             --quiet \
@@ -66,9 +64,12 @@ jobs:
           kill $PHP_PID 2>/dev/null || true
           test -f dist/index.html
 
-      - name: Rename .php.html files to .html
+      - name: Rename .php files to .html and rewrite internal links
         run: |
-          find dist -name '*.php.html' -exec bash -c 'mv "$0" "${0%.php.html}.html"' {} \;
+          # Rename every .php file to .html
+          find dist -name '*.php' -exec bash -c 'mv "$0" "${0%.php}.html"' {} \;
+          # Rewrite .php" and .php# references in HTML files to .html
+          find dist -name '*.html' -exec sed -i 's/\.php"/\.html"/g; s/\.php#/\.html#/g' {} \;
 
       # wget only follows links in HTML/CSS; copy all static assets (fonts,
       # sounds, JS-loaded images) straight from source, restoring any files
