@@ -29,22 +29,21 @@
 
     <p class="intro-paragraph">
     The projects feature a variety of topics that interest me, including
-    <span aria-hidden="true">🎨</span> Design,
-    <span aria-hidden="true">🧮</span> Math, and
-    <span aria-hidden="true">🚀</span> Physics. The code for both the projects and the website is
+    <span class="nowrap"><span aria-hidden="true">🎨</span> Design</span>,
+    <span class="nowrap"><span aria-hidden="true">🧮</span> Math</span>, and
+    <span class="nowrap"><span aria-hidden="true">🚀</span> Physics</span>. The code for the full website is 
     open-source under the
-    <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://opensource.org/license/mit">MIT Licence</a> and is available 
+    <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://opensource.org/license/mit">MIT Licence</a> and available 
     on <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://github.com/chrisvenczel">my GitHub</a>.
     </p>
 
     <p id="p3" class="intro-paragraph">
-    Since 2023, I have been working on the
-    <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://www.projectbiglife.ca/">Project Big Life</a>
-    website for the
+    Since 2023, I have been working on 
+    <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://www.projectbiglife.ca/">projectbiglife.ca</a> for the
     <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://www.ohri.ca/">Ottawa Hospital Research Institute</a>.
-    It features interactive calculators that help people make clinical predictions, such as predictiing 
+    The Project Big Life website features interactive calculators that help people make clinical predictions, such as predicting 
     life expectancy or risk of disease. These calculators are powered by machine learning algorithms that 
-    are built on Canadian medical research.
+    are built using Canadian medical research. Visit the   <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://www.projectbiglife.ca/">PBL site<a> to learn more.
     </p>
 
     </br>

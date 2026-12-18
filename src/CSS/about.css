@@ -13,10 +13,23 @@
     font-size: 1.5em;
     background-color: white;
     line-height: 2em;
+
+    /* Override the body-wide "no select" default */
+    -webkit-touch-callout: text; /* iOS Safari */
+    -webkit-user-select: text; /* Safari */
+    -khtml-user-select: text; /* Konqueror HTML */
+    -moz-user-select: text; /* Old versions of Firefox */
+    -ms-user-select: text; /* Internet Explorer/Edge */
+    user-select: text;
 }
 
 .intro-paragraph {
     text-indent: 2em;
+}
+
+/* Keep a word and its emoji on the same line */
+.nowrap {
+    white-space: nowrap;
 }
 
 #mePic {
