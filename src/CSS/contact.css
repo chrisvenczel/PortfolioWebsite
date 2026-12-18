@@ -1,21 +1,43 @@
 #centerDiv {
-    padding: 50px;
-    height: 500px;
-    width: 600px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 720px;
     margin: 0 auto;
+    padding: 0 20px;
     position: absolute;
-    right: 0;
     top: 20%;
     left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
-#centerDiv tr {
-    padding-bottom: 20px;
-    font-size: x-large;
+.card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    text-decoration: none;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.card:hover {
+    filter: none;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
 }
 
 .txtCol {
-    padding-left: 20px;
+    flex: 1;
+    min-width: 0;
+    font-size: large;
+    overflow-wrap: anywhere;
 
     /* No select for text by default */
     -webkit-touch-callout: text; /* iOS Safari */
@@ -27,26 +49,22 @@
 }
 
 .imgCol {
-    width: 100px;
+    flex: 0 0 80px;
+    width: 80px;
+    height: 80px;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
 }
 
 #linkedInImg {
     background-image: url("Images/Contact/LinkedInLogo.webp");
-    background-position: center;
-    background-size: 95px 95px;
-    background-repeat: no-repeat;
 }
 
 #emailImg {
     background-image: url("Images/Contact/Mail.png");
-    background-position: center;
-    background-size: 95px 95px;
-    background-repeat: no-repeat;
 }
 
 #githubImg {
     background-image: url("Images/Contact/GitHubLogo.svg");
-    background-position: center;
-    background-size: 100px 100px;
-    background-repeat: no-repeat;
 }

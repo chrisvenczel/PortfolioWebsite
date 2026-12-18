@@ -10,10 +10,9 @@
     margin-bottom: 30px; /* Footer Height */
     /*text-align: center;*/
     top: 0;
-    font-size: x-large;
-    font-size: 3vh;
+    font-size: 1.5em;
     background-color: white;
-    line-height: 4.5vh;
+    line-height: 2em;
 }
 
 .intro-paragraph {

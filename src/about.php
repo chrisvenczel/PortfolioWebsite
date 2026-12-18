@@ -33,9 +33,8 @@
     <span aria-hidden="true">🧮</span> Math, and
     <span aria-hidden="true">🚀</span> Physics. The code for both the projects and the website is
     open-source under the
-    <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://opensource.org/license/mit">MIT Licence</a>
-    and is available in the
-    <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://github.com/chrisvenczel/PortfolioWebsite">portfolio site repository on GitHub</a>.
+    <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://opensource.org/license/mit">MIT Licence</a> and is available 
+    on <a class="basicLink" target="_blank" rel="noopener noreferrer" href="https://github.com/chrisvenczel">my GitHub</a>.
     </p>
 
     <p id="p3" class="intro-paragraph">

@@ -19,17 +19,14 @@
 
         function setLinks() {
             let links = document.getElementsByClassName("basicLink");
-            let center = document.getElementById("centerDiv");
             if (isMobile) {
                 links[0].innerText = "Email";
                 links[1].innerText = "LinkedIn";
                 links[2].innerText = "Github";
-                center.style.width = "350px";
             } else {
                 links[0].innerText = "christopher.venczel@outlook.com";
                 links[1].innerText = "linkedin.com/in/christopher-venczel";
                 links[2].innerText = "github.com/chrisvenczel";
-                center.style.width = "600px";
             }
         }
     </script>
@@ -39,29 +36,20 @@
     <?php include 'Includes/header.php'; ?>
     <?php include 'Includes/footer.php'; ?>
 
-    <table id="centerDiv">
-        <tr>
-            <td class="imgCol" id="emailImg"></td>
-            <td class="txtCol"><a href="mailto:christopher.venczel@outlook.com" class="basicLink">
-                christopher.venczel@outlook.com
-                </a>
-            </td>
-        </tr>
-        <tr>
-            <td class="imgCol" id="linkedInImg"></td>
-            <td class="txtCol"><a target="_blank" href="http://www.linkedin.com/in/christopher-venczel" class="basicLink">
-                    www.linkedin.com/in/christopher-venczel
-                </a>
-            </td>
-        </tr>
-        <tr>
-            <td class="imgCol" id="githubImg"></td>
-            <td class="txtCol"><a target="_blank" href="https://github.com/chrisvenczel/" class="basicLink">
-                    www.github.com/chrisvenczel
-                </a>
-            </td>
-        </tr>
-    </table>
+    <div id="centerDiv">
+        <a class="card" href="mailto:christopher.venczel@outlook.com">
+            <div class="imgCol" id="emailImg"></div>
+            <span class="txtCol basicLink">christopher.venczel@outlook.com</span>
+        </a>
+        <a class="card" target="_blank" href="http://www.linkedin.com/in/christopher-venczel">
+            <div class="imgCol" id="linkedInImg"></div>
+            <span class="txtCol basicLink">www.linkedin.com/in/christopher-venczel</span>
+        </a>
+        <a class="card" target="_blank" href="https://github.com/chrisvenczel/">
+            <div class="imgCol" id="githubImg"></div>
+            <span class="txtCol basicLink">www.github.com/chrisvenczel</span>
+        </a>
+    </div>
 
 </body>
 
