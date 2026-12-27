@@ -567,7 +567,9 @@ button::-moz-focus-inner {
     a.menu {
         width: 92%;
         margin-left: -10%;
-        line-height: calc(var(--headerHeight) * 0.5);
+        line-height: calc(
+            var(--headerHeight) * 0.5
+        );
         font-size: 105%;
     }
 
