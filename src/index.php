@@ -10,7 +10,7 @@
     <title>Christopher Venczel | Interactive Portfolio</title>
     <meta name="description" 
     content="This website is an interactive portfolio of Javascript 
-    projects about music, math, physics, AI and whatever else I find interesting.">
+    projects about math, physics, design and whatever else I find interesting.">
 </head>
 
 <body>
