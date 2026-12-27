@@ -551,3 +551,28 @@ button::-moz-focus-inner {
     transition: none;
     transform: none;
 }
+
+/* Mobile header. Keep the breakpoint in sync with Includes/headInfo.php */
+@media (max-width: 599.98px) {
+    #menuCenter {
+        width: 100%;
+    }
+
+    #menuZone {
+        width: 100%;
+        height: 90%;
+        min-width: 350px;
+    }
+
+    a.menu {
+        width: 92%;
+        margin-left: -10%;
+        line-height: calc(var(--headerHeight) * 0.5);
+        font-size: 105%;
+    }
+
+    #logo {
+        height: calc(var(--headerHeight) * 0.5);
+        margin-top: 25px;
+    }
+}

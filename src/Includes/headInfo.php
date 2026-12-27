@@ -12,15 +12,18 @@
 
 <script>
     let isMobile = false;
-    let minWidth = 600;
+    // Must match the mobile media query in CSS/mainStyles.css
+    const mobileQuery = window.matchMedia("(max-width: 599.98px)");
     let logoLink;
     let logo;
     let buttons;
     let menuZone;
     let centerBox;
-    
-    // Makes the content mobile if the width is small enough
-    window.onload = (event) => {
+
+    // Mobile styling is done in CSS. This only handles what CSS can't:
+    // moving the logo and changing where the PROJECTS button goes.
+    // DOMContentLoaded doesn't wait for images to download.
+    document.addEventListener("DOMContentLoaded", () => {
         logoLink = document.getElementById("logoLink");
         logo = logoLink.firstChild;
         header = document.getElementById("header");
@@ -30,53 +33,24 @@
         menuZone = document.getElementById("menuZone");
         centerBox = document.getElementById("menuCenter");
         setSize();
-    }
-    window.onresize = function(event) {
-        setSize();
-    }
+        // Call setSize by name so pages can wrap it
+        mobileQuery.addEventListener("change", () => setSize());
+    });
 
     function setSize() {
-        if (window.innerWidth < minWidth && !isMobile) {
+        if (mobileQuery.matches && !isMobile) {
             isMobile = true;
-            buttons.forEach(makeMobile);
+            menuZone.insertBefore(logoLink, menuZone.firstChild);
             // No mobile projects
             buttons[0].onclick = null;
             buttons[0].href = "mobileProjects.php";
-        } else if (window.innerWidth >= minWidth && isMobile){
+        } else if (!mobileQuery.matches && isMobile) {
             isMobile = false;
-            buttons.forEach(makeDesktop);
+            centerBox.insertBefore(logoLink, centerBox.firstChild);
             // Allow project view in desktop
             buttons[0].onclick = showProjMenu;
             buttons[0].href = "#";
         }
-    }
-
-    function makeMobile(button) {
-        button.style.lineHeight = "calc(var(--headerHeight)*0.5)";
-        button.style.fontSize = "105%";
-        button.style.marginLeft = "-10%";
-        button.style.width = "92%";
-        logo.style.marginTop = "25px";
-        logo.style.height = "calc(var(--headerHeight)*0.5)";
-        menuZone.insertBefore(logoLink, menuZone.firstChild);
-        menuZone.style.width = "100%";
-        menuZone.style.height = "90%";
-        menuZone.style.minWidth = "350px";
-        centerBox.style.width = "100%";
-    }
-
-    function makeDesktop(button) {
-        button.style.width = "80%";
-        button.style.lineHeight = "normal";
-        button.style.fontSize = "15px";
-        button.style.margin = "auto";
-        logo.style.height = "50px";
-        logo.style.marginTop = "10px";
-        menuZone.style.width = "50%";
-        menuZone.style.height = "60px";
-        menuZone.style.minWidth = "500px";
-        centerBox.style.width = "80%";
-        centerBox.insertBefore(logoLink, centerBox.firstChild)
     }
 
     function setDarkMode() {
